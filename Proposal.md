@@ -34,7 +34,7 @@ This project aims to develop a web application that enables users to create prof
 
 ## Technology Stack
 
-- **Frontend:** HTML, CSS, JavaScript (React)
+- **Frontend:** HTML, CSS, JavaScript (React), Thymleaf
 - **Backend:** Java (Spring Web, Spring JPA)
 - **Database:** MySQL
 
