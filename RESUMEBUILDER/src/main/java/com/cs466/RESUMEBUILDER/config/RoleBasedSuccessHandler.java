@@ -12,6 +12,7 @@ import java.io.IOException;
 
 /**
  * This class is used to check the users role(admin/not) and redirect them to the correct page based on that
+ *
  */
 @Component
 public class RoleBasedSuccessHandler implements AuthenticationSuccessHandler {
