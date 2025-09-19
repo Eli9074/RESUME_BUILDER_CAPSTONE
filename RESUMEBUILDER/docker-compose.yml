@@ -1,0 +1,15 @@
+# None of this is used yet, but I will switch to using this eventually
+
+#  version: "3.8"
+#  services:
+#    db:
+#      image: postgres:15
+#      environment:
+#        POSTGRES_USER: security_user
+#        POSTGRES_PASSWORD: secret_password
+#        POSTGRES_DB: security_db
+#      ports:
+#        - "5432:5432"
+#      volumes:
+#        - pgdata:/var/lib/postgresql/data
+#        - ./scripts/init-data.sql:/docker-entrypoint-initdb.d/init-data.sql

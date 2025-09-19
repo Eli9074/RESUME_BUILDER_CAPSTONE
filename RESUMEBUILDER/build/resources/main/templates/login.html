@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<form th:action="@{/login}" method="post">
+  <label>Username: <input type="text" name="username"/></label><br/>
+  <label>Password: <input type="password" name="password"/></label><br/>
+  <button type="submit">Log in</button>
+  <p th:if="${param.error}">Invalid credentials.</p>
+  <p th:if="${param.logout}">You’ve been logged out.</p>
+  <p><a th:href="@{/register}">New user? Register here</a></p>
+</form>
+</body>
+</html>
