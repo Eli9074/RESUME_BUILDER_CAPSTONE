@@ -1,0 +1,20 @@
+# Ignore IntelliJ and VS Code config
+.idea/
+.vscode/
+
+# Gradle build cache
+.gradle/
+build/
+out/
+
+# Java compiled files
+*.class
+*.log
+*.jar
+*.war
+*.ear
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
