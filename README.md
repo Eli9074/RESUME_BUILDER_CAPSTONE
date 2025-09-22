@@ -43,6 +43,7 @@ cd <your-repo>
 
 - **Gradle Project**: Both IntelliJ and VS Code will detect it’s a Gradle project and download dependencies automatically.
 - **JDK**: Make sure your SDK is set to **Java 21**.
+- MAY NEED TO INSTALL JDK 21
 
 In IntelliJ: **File → Project Structure → Project SDK**  
 In VS Code: install **Extension Pack for Java** + **Spring Boot Extension Pack**.
