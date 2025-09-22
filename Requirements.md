@@ -39,4 +39,13 @@
 - **Template Selection Page**  
 - **Preview Page**
   - Change colors  
-  - Save/Print  
+
+  - Save/Print
+
+  ---
+# Roles
+
+- Clara: Project documentation, backend development
+- Eli: Backend development
+- Toki: Frontend development
+- Williams:Backend development, QA Testing, Debugging
