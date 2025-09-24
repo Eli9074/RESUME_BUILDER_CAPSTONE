@@ -36,27 +36,21 @@
     - Button to go to "Modify Previous Resume" Page
     - Button to go to Create New Template" Page
       
-- **Start New Resume**
+- **Start New Resume (Core Feature)**
   - User Info  
   - Job Info  
   - Generic Application Type  
   - Cover letter included/not included  
 
-- **Modify Previous Resume**
+- **Modify Previous Resume (Optinal if Time Allows)**
     - Changeable fields for already existing information
 
 - **Template Selection Page**
     - Choose from an assortment of premade templates
        
-- **Preview Page**
+- **Preview Page (Optional if Time Allows)**
   - Change colors  
   - Save/Print
 
-  ---
-# Roles
 
-- Clara: Project documentation, backend development
-- Eli: Backend development
-- Toki: Frontend development
-- Williams:Backend development, QA Testing, Debugging
 
