@@ -1,1 +1,7 @@
 Detailed System Design - Resume Builder
+
+DETAILED PAGE COMPONENTS
+
+DATBASE SCHEMA
+
+FUNCTIONS
