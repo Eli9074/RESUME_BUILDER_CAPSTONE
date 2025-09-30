@@ -3,7 +3,7 @@ Detailed System Design - Resume Builder
 DETAILED PAGE COMPONENTS
 
 DATBASE SCHEMA
-##  Database Tables
+## Tables
 
 ---
 
@@ -104,7 +104,38 @@ DATBASE SCHEMA
 
 ### **Hard_Skills**
 | Column           | Description |
-|------------
+|------------------|-------------|
+| Hard_Skill_ID    | Primary Key |
+| Hard_Skill_Description |       |
+
+---
+
+### **Tech_Proficiencies**
+| Column              | Description |
+|---------------------|-------------|
+| Tech_Proficiency_ID | Primary Key |
+| Name / Language     | e.g., Java, Python, React |
+
+---
+
+### **Certifications**
+| Column              | Description |
+|---------------------|-------------|
+| Certification_ID    | Primary Key |
+| Certification_Description |       |
+| Date Received       |             |
+| Expiration Date     | Optional    |
+
+---
+
+### **Projects**
+| Column              | Description |
+|---------------------|-------------|
+| Project_ID          | Primary Key |
+| Project Name        |             |
+| Project_Description |             |
+| Personal Contribution |           |
+| Project Link        |             |
 
 
 FUNCTIONS
