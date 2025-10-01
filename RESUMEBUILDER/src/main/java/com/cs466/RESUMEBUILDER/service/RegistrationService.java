@@ -28,14 +28,14 @@ public class RegistrationService {
     public void register(RegistrationRequest req, BindingResult errors) {
         // Check username/email uniqueness
         if (appUserRepository.existsByUsername(req.getUsername())) {
-            errors.rejectValue("username", null, "Username already taken");
+            errors.rejectValue("username", "duplicate", "Username already taken");
         }
         roleRepository.findRoleByName("ROLE_USER")
                 .orElseGet(() -> roleRepository.save(new Role("ROLE_USER"))); // ensure role exists
 
         // Check password match
         if (!req.getPassword().equals(req.getConfirmPassword())) {
-            errors.rejectValue("confirmPassword", null, "Passwords do not match");
+            errors.rejectValue("confirmPassword", "mismatch", "Passwords do not match");
         }
 
         if (errors.hasErrors()) {
@@ -55,3 +55,4 @@ public class RegistrationService {
         appUserRepository.save(user);
     }
 }
+
