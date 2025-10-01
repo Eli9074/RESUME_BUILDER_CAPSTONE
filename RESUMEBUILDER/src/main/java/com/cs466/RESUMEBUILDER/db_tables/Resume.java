@@ -21,5 +21,4 @@ public class Resume {
   private LocalDateTime updatedAt = LocalDateTime.now();
   @PreUpdate public void touch(){ this.updatedAt = LocalDateTime.now(); }
 
-  // getters/setters 省略也行（IDE 自动生成）
 }
