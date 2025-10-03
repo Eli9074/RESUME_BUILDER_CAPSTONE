@@ -193,7 +193,7 @@
 - function listTemplates(filter?: any) 
 - function getTemplate(templateId: number) 
 
-# LaTeX pipeline
+### LaTeX pipeline
 - function saveResume(resumeId: number) 
 - function mapToTemplate(resolvedResume: any, template: any): string;
 - function compileLatex(jobId: string)
