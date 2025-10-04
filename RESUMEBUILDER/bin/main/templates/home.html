@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<h1>Welcome, <span th:text="${username}">User</span>!</h1>
+<div sec:authorize="hasRole('ADMIN')">
+  <p>Admin content here.</p>
+</div>
+<div sec:authorize="hasRole('USER')">
+  <p>User content here.</p>
+</div>
+<a th:href="@{/logout}">Logout</a>
+</body>
+</html>
