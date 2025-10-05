@@ -2,6 +2,214 @@
 
 ## DETAILED PAGE COMPONENTS
 
+## SYSTEM ARCHITECTURE OVERVIEW
+## **Fronted Page Structure :
+
+
+Frontend/Pages
+├── index.html                 (Entry / Landing page)
+├── login.html                 (Authentication)
+├── register.html              (User registration)
+├── home.html                  (Dashboard)
+├── new_resume.html            (Resume builder interface)
+├── resume_list.html           (Resume management page)
+├── admin.html                 (Admin dashboard)
+│
+├── css/
+│   ├── styles.css             (Global styles)
+│   ├── dashboard.css          (Dashboard-specific)
+│   ├── resume_builder.css     (Resume builder layout)
+│   ├── forms.css              (Forms & inputs)
+│   └── responsive.css         (Media queries)
+│
+├── js/
+│   ├── auth.js                (Login/Register scripts)
+│   ├── home.js                (Dashboard interactivity)
+│   ├── resume_builder.js      (Resume creation & editing logic)
+│   ├── resume_list.js         (Resume listing, edit, delete)
+│   ├── admin.js               (Admin operations)
+│   └── api.js                 (Fetch requests & API handling)
+│
+└── assets/
+    ├── icons/
+    ├── images/
+    └── templates/ (preview thumbnails)
+
+
+## **Home.html**
+
+    | Component                | Description                                                                       |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| **Navigation Bar**       | Displays logo, links to Resume List, New Resume, Profile, and Logout.             |
+| **Hero Section**         | Personalized welcome message (`Hello, Dr.Ma`) and summary of resumes created. |
+| **Quick Actions Panel**  | Buttons for “Create New Resume,” “View My Resumes,” and “Edit Profile.”           |
+| **Resume Statistics**    | Displays total resumes, recent updates, and completion rate via cards or charts.  |
+| **Recent Activity Feed** | Lists recent resume edits, downloads, or additions.                               |
+
+
+## **Fronted function**
+function loadDashboardData(userId);
+function renderActivityFeed(activities);
+function renderResumeStats(stats);
+function navigateTo(page);
+
+## **Login.html**
+## ** Main Components **
+-- Login Form (email, password)
+
+-- Remember Me checkbox
+
+-- Error message container
+
+-- Link to Register
+
+## **Fronted function**
+function handleLogin(event);
+function validateLoginInput(email, password);
+function displayLoginError(message);
+
+## **Register.html**
+
+## **Components:**
+
+-- Registration Form (First Name, -- Last Name, Email, Password, Confirm Password)
+
+-- Profile Details (Pronouns, LinkedIn, GitHub, Phone)
+
+--  Submit Button
+
+## **Fronted function**
+
+function handleRegister(event);
+function validateRegisterForm(data);
+function showSuccessMessage();
+function redirectToLogin();
+
+ ## **UX Features:**
+
+-- Real-time input validation
+
+-- Password match confirmation
+
+-- Progress bar for completion
+
+ ## **New_Resume.html**
+
+## **Layout Structure:**
+------------------------------------------------
+| Navigation Bar | Profile | Save/Export Button |
+------------------------------------------------
+| Left Sidebar   | Resume Sections (Form)      |
+| Right Section  | Live Resume Preview         |
+------------------------------------------------
+
+## **Sections / Components:**
+
+| Section                     | Fields                                      |
+| --------------------------- | ------------------------------------------- |
+| **Personal Info**           | Name, Pronouns, Contact, LinkedIn, GitHub   |
+| **Education**               | Institution, Degree, Major, Start/End Dates |
+| **Experience**              | Job Title, Company, Description, Dates      |
+| **Skills**                  | Hard Skills, Soft Skills, Tech Stack        |
+| **Awards & Certifications** | Titles, Dates, Descriptions                 |
+| **Projects**                | Project Name, Description, Link             |
+
+## **Fronted function**
+
+function addSection(type);
+function removeSection(sectionId);
+function updateField(sectionId, field, value);
+function saveResumeDraft();
+function previewResumeLive();
+function submitResumeToBackend();
+
+
+
+## **Resume_List.html**
+## **Purpose:**
+
+Allows users to manage all their resumes — edit, view, download, or delete.
+
+## **Main Components:**
+
+-- Search Bar / Filter Controls
+
+-- Resume Cards/Grid View
+
+-- Action Buttons (Edit, Delete, Download PDF)
+
+## **Frontend Functions:**
+function fetchUserResumes();
+function renderResumeList(resumes);
+function handleEditResume(resumeId);
+function handleDeleteResume(resumeId);
+function downloadResumePDF(resumeId);
+
+
+
+## **Admin.html (Admin Dashboard)**
+## **Purpose:**
+
+-- Accessible only by admin users to manage templates, user roles, and analytics.
+
+## **Components:**
+| Component                 | Description                                         |
+| ------------------------- | --------------------------------------------------- |
+| **User Management Table** | Lists users with roles and activity                 |
+| **Template Management**   | Upload, edit, and publish LaTeX templates           |
+| **Analytics Section**     | Displays user statistics and system activity charts |
+
+
+## **Frontend Functions:**
+function fetchAllUsers();
+function updateUserRole(userId, roleId);
+function listTemplates();
+function updateTemplate(templateId);
+function renderSystemStats();
+
+## **Styling and Design System **
+
+## **Color Palette**
+## **Quantum Dark Theme Foundation:**
+
+-- Primary Background: Deep space blue
+
+-- Secondary Background: Dark cosmic
+
+-- Surface Elements: Starlight gray
+
+## **Text Hierarchy:**
+
+-- Primary Text: #e0e0e0 (Pure white)
+
+-- Secondary Text: #a0a0a0 (Starlight gray)
+
+-- Muted Text: #6c757d (Cosmic dust)
+
+## **Typography**
+## **Font Families:**
+
+-- Headings: Orbitron (Futuristic, tech-inspired)
+
+-- Body Text: Exo 2 (Clean, readable sans-serif)
+
+-- Code/Mono: Fira Code (Technical elements)
+
+-- Font Scale:
+
+-- H1: 2.5rem (40px) - Page titles
+
+-- H2: 2rem (32px) - Section headers
+
+-- H3: 1.5rem (24px) - Subsection headers
+
+-- Body: 1rem (16px) - Main content
+
+-- Small: 0.875rem (14px) - Labels, captions
+
+
+
+
 
 ## Database Schema: Tables
 
