@@ -3,38 +3,7 @@
 ## DETAILED PAGE COMPONENTS
 
 ## SYSTEM ARCHITECTURE OVERVIEW
-## **Fronted Page Structure :
-
-
-Frontend/Pages
-├── index.html                 (Entry / Landing page)
-├── login.html                 (Authentication)
-├── register.html              (User registration)
-├── home.html                  (Dashboard)
-├── new_resume.html            (Resume builder interface)
-├── resume_list.html           (Resume management page)
-├── admin.html                 (Admin dashboard)
-│
-├── css/
-│   ├── styles.css             (Global styles)
-│   ├── dashboard.css          (Dashboard-specific)
-│   ├── resume_builder.css     (Resume builder layout)
-│   ├── forms.css              (Forms & inputs)
-│   └── responsive.css         (Media queries)
-│
-├── js/
-│   ├── auth.js                (Login/Register scripts)
-│   ├── home.js                (Dashboard interactivity)
-│   ├── resume_builder.js      (Resume creation & editing logic)
-│   ├── resume_list.js         (Resume listing, edit, delete)
-│   ├── admin.js               (Admin operations)
-│   └── api.js                 (Fetch requests & API handling)
-│
-└── assets/
-    ├── icons/
-    ├── images/
-    └── templates/ (preview thumbnails)
-
+## **Fronted Page Structure** :
 
 ## **Home.html**
 
