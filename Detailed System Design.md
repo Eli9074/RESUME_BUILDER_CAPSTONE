@@ -5,35 +5,37 @@
 ```mermaid
 flowchart TD
 %% ===== Nodes =====
-A[📝 Register Page<br>→ Create Account] --> B[🔐 Login Page<br>→ Sign In]
-B --> C[🏠 Home Page<br>Main Dashboard]
+A[Register Page → Create Account] --> B[Login Page → Sign In]
+B --> C[Home Page / Dashboard]
 
 %% Home Navigation
-C --> D[📄 Create New Resume<br>Enter Info → Save / Print PDF]
-C --> E[🗂️ View My Resumes<br>See Previous Resumes]
-C --> F[👤 Edit Profile<br>Update User Info]
+C --> D[Create New Resume → Enter Info]
+C --> E[View My Resumes → See Previous Resumes]
+C --> F[Edit Profile → Update User Info]
 
 %% Create Resume Flow
-D --> G[💾 Save Resume]
-D --> H[🖨️ Print / Export to PDF]
+D --> L[View / Select Template]
+L --> G[Save Resume]
+G --> H[Print / Export to PDF]
 
-%% View Resumes Flow
-E --> I[👁️ View or Edit Resume]
-I --> J[💾 Save Changes / Export PDF]
+%% Edit Resume Flow
+E --> I[View or Edit Resume]
+I --> L2[View / Select Template]
+L2 --> J[Save Changes / Export PDF]
 J --> E
 
 %% Edit Profile Flow
-F --> K[✅ Save Profile Changes]
+F --> K[Save Profile Changes]
 
 %% Styling
 classDef page fill:#f8f9fa,stroke:#333,stroke-width:1px,color:#000,font-size:14px,font-weight:bold;
-class A,B,C,D,E,F,G,H,I,J,K page;
+class A,B,C,D,E,F,G,H,I,J,K,L,L2 page;
 ```
 
 ## DETAILED PAGE COMPONENTS
 ## **Fronted Page Structure** :
 
-## **Home.html**
+# **Home.html**
 
 | Component                | Description                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------- |
@@ -65,7 +67,7 @@ function handleLogin(event);
 function validateLoginInput(email, password);
 function displayLoginError(message);
 
-## **Register.html**
+# **Register.html**
 
 ## **Components:**
 
@@ -90,7 +92,7 @@ function displayLoginError(message);
 
 -- Progress bar for completion
 
- ## **New_Resume.html**
+# **New_Resume.html**
 
 ## **Layout Structure:**
 ------------------------------------------------
@@ -121,7 +123,7 @@ function displayLoginError(message);
 - function submitResumeToBackend();
 
 
-## **Resume_List.html**
+# **Resume_List.html**
 ## **Purpose:**
 
 Allows users to manage all their resumes — edit, view, download, or delete.
@@ -143,7 +145,7 @@ Allows users to manage all their resumes — edit, view, download, or delete.
 
 
 
-## **Admin.html (Admin Dashboard)**
+# **Admin.html (Admin Dashboard)**
 ## **Purpose:**
 
 -- Accessible only by admin users to manage templates, user roles, and analytics.
@@ -162,6 +164,21 @@ Allows users to manage all their resumes — edit, view, download, or delete.
 - function listTemplates();
 - function updateTemplate(templateId);
 - function renderSystemStats();
+
+# **viewTemplate.html**
+## **Purpose:**
+
+-- Intermediate page for selecting a template based on generic previews.
+
+## **Components:**
+| Component                 | Description                                         |
+| ------------------------- | --------------------------------------------------- |
+| **Template List**         | Shows previews of generic templates.                |
+
+## **Frontend Functions:**
+- function fetchTemplates();
+- function renderPreview();
+- function selectTemplate();
 
 ## **Styling and Design System **
 
