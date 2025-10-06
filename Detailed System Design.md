@@ -1,13 +1,41 @@
 # Detailed System Design - Resume Builder
+## SYSTEM ARCHITECTURE OVERVIEW 
+- Web App Architecuture(Can work to implement more mobile functionality if extra time)
+## PAGE FLOW
+```mermaid
+flowchart TD
+%% ===== Nodes =====
+A[📝 Register Page<br>→ Create Account] --> B[🔐 Login Page<br>→ Sign In]
+B --> C[🏠 Home Page<br>Main Dashboard]
+
+%% Home Navigation
+C --> D[📄 Create New Resume<br>Enter Info → Save / Print PDF]
+C --> E[🗂️ View My Resumes<br>See Previous Resumes]
+C --> F[👤 Edit Profile<br>Update User Info]
+
+%% Create Resume Flow
+D --> G[💾 Save Resume]
+D --> H[🖨️ Print / Export to PDF]
+
+%% View Resumes Flow
+E --> I[👁️ View or Edit Resume]
+I --> J[💾 Save Changes / Export PDF]
+J --> E
+
+%% Edit Profile Flow
+F --> K[✅ Save Profile Changes]
+
+%% Styling
+classDef page fill:#f8f9fa,stroke:#333,stroke-width:1px,color:#000,font-size:14px,font-weight:bold;
+class A,B,C,D,E,F,G,H,I,J,K page;
+```
 
 ## DETAILED PAGE COMPONENTS
-
-## SYSTEM ARCHITECTURE OVERVIEW
 ## **Fronted Page Structure** :
 
 ## **Home.html**
 
-    | Component                | Description                                                                       |
+| Component                | Description                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------- |
 | **Navigation Bar**       | Displays logo, links to Resume List, New Resume, Profile, and Logout.             |
 | **Hero Section**         | Personalized welcome message (`Hello, Dr.Ma`) and summary of resumes created. |
@@ -17,10 +45,10 @@
 
 
 ## **Fronted function**
-function loadDashboardData(userId);
-function renderActivityFeed(activities);
-function renderResumeStats(stats);
-function navigateTo(page);
+- function loadDashboardData(userId);
+- function renderActivityFeed(activities);
+- function renderResumeStats(stats);
+- function navigateTo(page);
 
 ## **Login.html**
 ## ** Main Components **
@@ -49,10 +77,10 @@ function displayLoginError(message);
 
 ## **Fronted function**
 
-function handleRegister(event);
-function validateRegisterForm(data);
-function showSuccessMessage();
-function redirectToLogin();
+- function handleRegister(event);
+- function validateRegisterForm(data);
+- function showSuccessMessage();
+- function redirectToLogin();
 
  ## **UX Features:**
 
@@ -85,13 +113,12 @@ function redirectToLogin();
 
 ## **Fronted function**
 
-function addSection(type);
-function removeSection(sectionId);
-function updateField(sectionId, field, value);
-function saveResumeDraft();
-function previewResumeLive();
-function submitResumeToBackend();
-
+- function addSection(type);
+- function removeSection(sectionId);
+- function updateField(sectionId, field, value);
+- function saveResumeDraft();
+- function previewResumeLive();
+- function submitResumeToBackend();
 
 
 ## **Resume_List.html**
@@ -108,11 +135,11 @@ Allows users to manage all their resumes — edit, view, download, or delete.
 -- Action Buttons (Edit, Delete, Download PDF)
 
 ## **Frontend Functions:**
-function fetchUserResumes();
-function renderResumeList(resumes);
-function handleEditResume(resumeId);
-function handleDeleteResume(resumeId);
-function downloadResumePDF(resumeId);
+- function fetchUserResumes();
+- function renderResumeList(resumes);
+- function handleEditResume(resumeId);
+- function handleDeleteResume(resumeId);
+- function downloadResumePDF(resumeId);
 
 
 
@@ -130,11 +157,11 @@ function downloadResumePDF(resumeId);
 
 
 ## **Frontend Functions:**
-function fetchAllUsers();
-function updateUserRole(userId, roleId);
-function listTemplates();
-function updateTemplate(templateId);
-function renderSystemStats();
+- function fetchAllUsers();
+- function updateUserRole(userId, roleId);
+- function listTemplates();
+- function updateTemplate(templateId);
+- function renderSystemStats();
 
 ## **Styling and Design System **
 
@@ -178,7 +205,7 @@ function renderSystemStats();
 
 
 
-
+## Database Languague: MySQL using an h2 database for development 
 
 ## Database Schema: Tables
 
