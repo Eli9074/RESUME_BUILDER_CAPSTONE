@@ -27,10 +27,28 @@ public class AppUser {
     @Column(nullable = false)
     private String password;
 
+    @Column
+    private String firstName;
+
+    @Column
+    private String lastName;
+
     @Column(unique = true)
     private String email;
 
-    @Column(nullable = false)
+    @Column
+    private String phoneNumber;
+
+    @Column
+    private String linkedInLink;
+
+    @Column
+    private String githubLink;
+
+    @Column
+    private String pronouns;
+
+    @Column
     private boolean enabled = true;
 
     @ManyToMany(fetch = FetchType.EAGER)
@@ -78,5 +96,61 @@ public class AppUser {
 
     public void setRoles(Set<Role> roles) {
         this.roles = roles;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getLinkedInLink() {
+        return linkedInLink;
+    }
+
+    public void setLinkedInLink(String linkedInLink) {
+        this.linkedInLink = linkedInLink;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getGithubLink() {
+        return githubLink;
+    }
+
+    public void setGithubLink(String githubLink) {
+        this.githubLink = githubLink;
+    }
+
+    public String getPronouns() {
+        return pronouns;
+    }
+
+    public void setPronouns(String pronouns) {
+        this.pronouns = pronouns;
     }
 }

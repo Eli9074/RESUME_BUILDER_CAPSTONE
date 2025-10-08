@@ -14,13 +14,40 @@ public class Resume {
   @JoinColumn(name="owner_id")
   private AppUser owner;
 
-  @Column(nullable=false) private String title;
+  @Column(nullable=false)
+  private String title;
 
   @Enumerated(EnumType.STRING)
   @Column(nullable=false)
   private ApplicationType applicationType;
 
-  @Column(nullable=false) private Boolean includeCoverLetter = false;
+  @Column(nullable=false)
+  private Boolean includeCoverLetter = false;
+
+  @Column(nullable=false)
+  private String educationList;
+
+  @Column(nullable=false)
+  private String jobList;
+
+  @Column(nullable=false)
+  private String awardList;
+
+  @Column(nullable=false)
+  private String softSkillList;
+
+  @Column(nullable=false)
+  private String hardSkillList;
+
+  @Column(nullable=false)
+  private String tech_proficiencyList;
+
+  @Column(nullable=false)
+  private String certificationList;
+
+  @Column(nullable=false)
+  private String projectList;
+
 
   private LocalDateTime createdAt = LocalDateTime.now();
   private LocalDateTime updatedAt = LocalDateTime.now();
