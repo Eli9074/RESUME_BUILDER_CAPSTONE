@@ -274,8 +274,7 @@ Allows users to manage all their resumes — edit, view, download, or delete.
 | End Date     |             |
 | Form of Education | e.g., University, Bootcamp |
 | Degree       | e.g., BS, MS |
-| Major        |             |
-| Minor        |             |
+| FieldOfStudy |              |
 
 ---
 
