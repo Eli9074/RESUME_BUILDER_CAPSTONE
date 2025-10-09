@@ -23,11 +23,11 @@ public class ResumeService {
 
   @Transactional
   public Long create(String username, ResumeDto dto) {
-    AppUser owner = userRepo.findUserByUsername(username)
+    AppUser user = userRepo.findUserByUsername(username)
         .orElseThrow(() -> new IllegalArgumentException("User not found: " + username));
 
     Resume r = new Resume();
-    r.setOwner(owner);
+    r.setUser(user);
     r.setTitle(dto.getTitle());
     r.setApplicationType(dto.getApplicationType());
     r.setIncludeCoverLetter(Boolean.TRUE.equals(dto.getIncludeCoverLetter()));
@@ -36,7 +36,7 @@ public class ResumeService {
   }
 
   @Transactional(readOnly = true)
-  public List<Resume> listMine(String username) {
-    return resumeRepo.findByOwner_Username(username);
+  public List<Resume> findResumeByUsername(String username) {
+    return resumeRepo.findByUser_Username(username);
   }
 }
