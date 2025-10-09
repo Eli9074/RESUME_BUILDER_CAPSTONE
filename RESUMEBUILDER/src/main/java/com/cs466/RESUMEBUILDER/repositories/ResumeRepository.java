@@ -6,6 +6,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ResumeRepository extends JpaRepository<Resume, Long> {
-  List<Resume> findByOwner_Username(String username);
-  Optional<Resume> findByIdAndOwner_Username(Long id, String username);
+  List<Resume> findByUser_Username(String username);
+  Optional<Resume> findByIdAndUser_Username(Long id, String username);
 }
