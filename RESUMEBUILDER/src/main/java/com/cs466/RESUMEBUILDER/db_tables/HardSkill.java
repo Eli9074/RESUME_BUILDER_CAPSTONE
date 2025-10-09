@@ -10,6 +10,10 @@ public class HardSkill {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private AppUser user;
+
     @Column(name = "description", length = 150)
     private String description;
 
@@ -27,5 +31,13 @@ public class HardSkill {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public AppUser getUser() {
+        return user;
+    }
+
+    public void setUser(AppUser user) {
+        this.user = user;
     }
 }

@@ -3,6 +3,8 @@ package com.cs466.RESUMEBUILDER.db_tables;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "jobs")
@@ -11,6 +13,10 @@ public class Job {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private AppUser user;
 
     @Column(name = "company_name", nullable = false, length = 150)
     private String companyName;
@@ -35,6 +41,9 @@ public class Job {
 
     @Column(name = "location", nullable = false, length = 150)
     private String location;
+
+    @OneToMany(mappedBy = "job", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<JobResponsibility> responsibilities = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -106,5 +115,31 @@ public class Job {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public AppUser getUser() {
+        return user;
+    }
+
+    public void setUser(AppUser user) {
+        this.user = user;
+    }
+
+    public List<JobResponsibility> getResponsibilities() {
+        return responsibilities;
+    }
+
+    public void setResponsibilities(List<JobResponsibility> responsibilities) {
+        this.responsibilities = responsibilities;
+    }
+
+    public void addResponsibility(JobResponsibility responsibility) {
+        responsibilities.add(responsibility);
+        responsibility.setJob(this); // links back to this job
+    }
+
+    public void removeResponsibility(JobResponsibility responsibility) {
+        responsibilities.remove(responsibility);
+        responsibility.setJob(null); // break the link cleanly
     }
 }

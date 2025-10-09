@@ -42,7 +42,7 @@ public class Education {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false, foreignKey = @ForeignKey(name = "fk_education_user"))
+    @JoinColumn(name = "user_id", nullable = false)
     private AppUser user;
 
     @NotBlank

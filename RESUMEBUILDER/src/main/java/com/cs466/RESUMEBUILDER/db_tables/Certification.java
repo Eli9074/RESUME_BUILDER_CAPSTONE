@@ -13,11 +13,15 @@ public class Certification {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private AppUser user;
+
     @Column(name = "description", length = 150)
     private String description;
 
-    @Column(name = "date_recieved")
-    private LocalDate dateRecieved;
+    @Column(name = "date_received")
+    private LocalDate dateReceived;
 
     @Column(name = "date_expired")
     private LocalDate dateExpired;
@@ -38,12 +42,12 @@ public class Certification {
         this.description = description;
     }
 
-    public LocalDate getDateRecieved() {
-        return dateRecieved;
+    public LocalDate getDateReceived() {
+        return dateReceived;
     }
 
-    public void setDateRecieved(LocalDate dateRecieved) {
-        this.dateRecieved = dateRecieved;
+    public void setDateReceived(LocalDate dateReceived) {
+        this.dateReceived = dateReceived;
     }
 
     public LocalDate getDateExpired() {
@@ -52,5 +56,13 @@ public class Certification {
 
     public void setDateExpired(LocalDate dateExpired) {
         this.dateExpired = dateExpired;
+    }
+
+    public AppUser getUser() {
+        return user;
+    }
+
+    public void setUser(AppUser user) {
+        this.user = user;
     }
 }

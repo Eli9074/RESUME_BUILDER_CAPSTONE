@@ -10,6 +10,10 @@ public class TechProficiency {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private AppUser user;
+
     @Column(name = "language", length = 150)
     private String language;
 
@@ -38,5 +42,13 @@ public class TechProficiency {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public AppUser getUser() {
+        return user;
+    }
+
+    public void setUser(AppUser user) {
+        this.user = user;
     }
 }

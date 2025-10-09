@@ -12,14 +12,18 @@ public class Award {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private AppUser user;
+
     @Column(name = "award_type", length = 150)
     private String awardType;
 
     @Column(name = "award_description", length = 150)
     private String awardDescription;
 
-    @Column(name = "date_recieved")
-    private LocalDate dateRecieved;
+    @Column(name = "date_received")
+    private LocalDate dateReceived;
 
     public Long getId() {
         return id;
@@ -45,11 +49,19 @@ public class Award {
         this.awardDescription = awardDescription;
     }
 
-    public LocalDate getDateRecieved() {
-        return dateRecieved;
+    public LocalDate getDateReceived() {
+        return dateReceived;
     }
 
-    public void setDateRecieved(LocalDate dateRecieved) {
-        this.dateRecieved = dateRecieved;
+    public void setDateReceived(LocalDate dateReceived) {
+        this.dateReceived = dateReceived;
+    }
+
+    public AppUser getUser() {
+        return user;
+    }
+
+    public void setUser(AppUser user) {
+        this.user = user;
     }
 }
