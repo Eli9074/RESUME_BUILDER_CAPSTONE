@@ -48,7 +48,7 @@ public class ResumeController {
 
   @GetMapping("/list")
   public String listResumes(Model model, Principal principal) {
-    List<Resume> list = resumeService.listMine(principal.getName());
+    List<Resume> list = resumeService.findResumeByUsername(principal.getName());
     model.addAttribute("resumes", list);
     return "resume_list";
   }
