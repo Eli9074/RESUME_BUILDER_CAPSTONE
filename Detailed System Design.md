@@ -358,63 +358,63 @@ Allows users to manage all their resumes — edit, view, download, or delete.
 
 ## Functions
 ### Auth & Users
-- function registerUser(email: string, password: string, profile: any)
-- function login(email: string, password: string)
-- function assignRole(userId: number, roleId: number)
-- function authorize(userId: number, action: string)
+- function registerUser(email: string, password: string, profile: ProfileDTO): UserDTO
+- function login(email: string, password: string): { success: true }
+- function assignRole(userId: number, roleId: number): { success: true }
+- function authorize(userId: number, action: string): { allowed: boolean }
 
 ### Educations
-- function createEducation(userId: number, data: any)
-- function updateEducation(educationId: number, data: any)
-- function deleteEducation(educationId: number)
-- function getEducation(educationId: number)
-- function listEducations(userId: number, filters?: any)
+- function createEducation(resumeId: number, data: EducationCreateDTO): EducationDTO
+- function updateEducation(educationId: number, data: Partial<EducationCreateDTO>): EducationDTO
+- function deleteEducation(educationId: number): { success: true }
+- function getEducation(educationId: number): EducationDTO
+- function listEducations(resumeId: number, filters?: { included?: boolean }): EducationDTO[]
 
 ### Jobs
-- function createJob(userId: number, data: any)
-- function updateJob(jobId: number, data: any)
-- function deleteJob(jobId: number)
-- function listJobs(userId: number, filters?: any)
+- function createJob(resumeId: number, data: JobCreateDTO): JobDTO
+- function updateJob(jobId: number, data: Partial<JobCreateDTO>): JobDTO
+- function deleteJob(jobId: number): { success: true }
+- function listJobs(resumeId: number, filters?: { included?: boolean }): JobDTO[]
 
 ### Job Responsibilities
-- function addJobResponsibility(jobId: number, text: string)
-- function updateJobResponsibility(id: number, text: string)
-- function deleteJobResponsibility(id: number)
-- function reorderJobResponsibilities(jobId: number, ids: number[])
+- function addJobResponsibility(jobId: number, text: string): JobRespDTO
+- function updateJobResponsibility(id: number, text: string): JobRespDTO
+- function deleteJobResponsibility(id: number): { success: true }
+- function reorderJobResponsibilities(jobId: number, ids: number[]): JobRespDTO[]
 
 ### Skills
-- function createSkill(userId: number, data: any)
-- function updateSkill(id: number, data: any)
-- function deleteSkill(id: number)
-- function listSkills(userId: number, filters?: any)
+- function createSkill(resumeId: number, data: SkillCreateDTO): SkillDTO
+- function updateSkill(id: number, data: Partial<SkillCreateDTO>): SkillDTO
+- function deleteSkill(id: number): { success: true }
+- function listSkills(resumeId: number, filters?: { type?: "HARD"|"SOFT"|"TECH"; included?: boolean }): SkillDTO[]
 
 ### Certifications
-- function createCertification(userId: number, data: any)
-- function updateCertification(id: number, data: any)
-- function deleteCertification(id: number)
-- function listCertifications(userId: number, filters?: any)
+- function createCertification(resumeId: number, data: CertificationCreateDTO): CertificationDTO
+- function updateCertification(id: number, data: Partial<CertificationCreateDTO>): CertificationDTO
+- function deleteCertification(id: number): { success: true }
+- function listCertifications(resumeId: number, filters?: { included?: boolean }): CertificationDTO[]
 
 ### Projects
-- function createProject(userId: number, data: any)
-- function updateProject(id: number, data: any) 
-- function deleteProject(id: number) 
-- function listProjects(userId: number, filters?: any) 
+- function createProject(resumeId: number, data: ProjectCreateDTO): ProjectDTO
+- function updateProject(id: number, data: Partial<ProjectCreateDTO>): ProjectDTO
+- function deleteProject(id: number): { success: true }
+- function listProjects(resumeId: number, filters?: { included?: boolean }): ProjectDTO[]
 
 ### Resumes
-- function createResume(userId: number, templateId: number, title: string) 
-- function updateResume(resumeId: number)
-- function deleteResume(resumeId: number) 
-- function getResume(resumeId: number) 
-- function listResumes(userId: number) 
-
+- function createResume(userId: number, templateId: number, title: string): ResumeDTO
+- function updateResume(resumeId: number, data: Partial<ResumeDTO>): ResumeDTO
+- function deleteResume(resumeId: number): { success: true }
+- function getResume(resumeId: number): ResumeDTO
+- function listResumes(userId: number): ResumeDTO[]
+  
 ### Templates
-- function createTemplate(name: string, tex_body: string, is_public: boolean) 
-- function updateTemplate(templateId: number, tex_body: string)
-- function listTemplates(filter?: any) 
-- function getTemplate(templateId: number) 
+- function createTemplate(name: string, tex_body: string, is_public: boolean): TemplateDTO
+- function updateTemplate(templateId: number, tex_body: string): TemplateDTO
+- function listTemplates(filter?: { isPublic?: boolean }): TemplateDTO[]
+- function getTemplate(templateId: number): TemplateDTO
 
 ### LaTeX pipeline
-- function saveResume(resumeId: number) 
-- function mapToTemplate(resolvedResume: any, template: any): string;
-- function compileLatex(jobId: string)
-- function getPdf(resumeId: number)
+- function saveResume(resumeId: number): ResolvedResume
+- function mapToTemplate(resolvedResume: ResolvedResume, template: TemplateDTO): string
+- function compileLatex(jobId: string): { success: boolean; log?: string }
+- function getPdf(resumeId: number): CompiledPdfDTO
