@@ -42,19 +42,19 @@ public class Education {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false, foreignKey = @ForeignKey(name = "fk_education_user"))
+    @JoinColumn(name = "user_id", nullable = false)
     private AppUser user;
 
     @NotBlank
-    @Size(max = 150)
     @Column(name = "school_name", nullable = false, length = 150)
     private String schoolName;
 
-    @Size(max = 150)
+    @Column(name = "form_of_education", nullable = false, length = 150)
+    private String formOfEducation;
+
     @Column(name = "degree", length = 150)
     private String degree;
 
-    @Size(max = 150)
     @Column(name = "field_of_study", length = 150)
     private String fieldOfStudy;
 
@@ -67,16 +67,75 @@ public class Education {
     @Column(name = "end_date")
     private LocalDate endDate;
 
-    @Size(max = 2000)
-    @Column(name = "description", length = 2000)
-    private String description;
+    public Long getId() {
+        return id;
+    }
 
-    @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
-    private OffsetDateTime createdAt;
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    @UpdateTimestamp
-    @Column(name = "updated_at")
-    private OffsetDateTime updatedAt;
+    public AppUser getUser() {
+        return user;
+    }
 
+    public void setUser(AppUser user) {
+        this.user = user;
+    }
+
+    public String getSchoolName() {
+        return schoolName;
+    }
+
+    public void setSchoolName(String schoolName) {
+        this.schoolName = schoolName;
+    }
+
+    public String getFormOfEducation() {
+        return formOfEducation;
+    }
+
+    public void setFormOfEducation(String formOfEducation) {
+        this.formOfEducation = formOfEducation;
+    }
+
+    public String getDegree() {
+        return degree;
+    }
+
+    public void setDegree(String degree) {
+        this.degree = degree;
+    }
+
+    public String getFieldOfStudy() {
+        return fieldOfStudy;
+    }
+
+    public void setFieldOfStudy(String fieldOfStudy) {
+        this.fieldOfStudy = fieldOfStudy;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+
+    public LocalDate getEndDate() {
+        return endDate;
+    }
+
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
+    }
 }

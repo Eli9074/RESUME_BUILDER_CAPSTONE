@@ -26,26 +26,31 @@
 
 # Pages
 
-- **Login/Register**  
-- **Home**  
-- **Start New Resume**  
-- **Modify Previous Resume**  
-- **Input Information Page**
+- **Login/Register**
+  - Username Field
+  - Password Field
+  - Login Button
+
+- **Home**
+    - Button to go to "Start New Resume" Page
+    - Button to go to "Modify Previous Resume" Page
+    - Button to go to Create New Template" Page
+      
+- **Start New Resume (Core Feature)**
   - User Info  
   - Job Info  
   - Generic Application Type  
   - Cover letter included/not included  
 
-- **Template Selection Page**  
-- **Preview Page**
-  - Change colors  
+- **Modify Previous Resume (Optinal if Time Allows)**
+    - Changeable fields for already existing information
 
+- **Template Selection Page**
+    - Choose from an assortment of premade templates
+       
+- **Preview Page (Optional if Time Allows)**
+  - Change colors  
   - Save/Print
 
-  ---
-# Roles
 
-- Clara: Project documentation, backend development
-- Eli: Backend development
-- Toki: Frontend development
-- Williams:Backend development, QA Testing, Debugging
+
