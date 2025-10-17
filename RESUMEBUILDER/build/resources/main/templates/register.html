@@ -1,43 +1,202 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
 <head>
-  <title>Register</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Resume - Register</title>
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+    
+    
 </head>
 <body>
-<h1>Create a new account</h1>
+    <div id="particles-js"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="logo-text">QUANTUM RESUME</div>
+            </div>
+            <div class="tagline">Craft Your Future with Next-Gen Resume Technology</div>
+        </div>
+        
+        <div class="registration-container">
+            <div class="visual-side">
+                <div class="hologram">
+                    <div class="hologram-content">
+                        <div class="hologram-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="hologram-text">Holographic Resume Preview</div>
+                    </div>
+                </div>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                         <div class="feature-text">VR/AR Interview Preparation</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-text">Performance Analytics Dashboard</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-side">
+                <h2 class="form-title">CREATE ACCOUNT</h2>
+                <p class="form-subtitle">Join the future of career development</p>
+                
+                <form th:action="@{/register}" th:object="${registrationRequest}" method="post">
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <div class="input-container">
+                            <i class="fas fa-user input-icon"></i>
+                            <input type="text" id="username" th:field="*{username}" class="form-input" placeholder="Enter your username">
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('username')}">
+                            <i class="fas fa-exclamation-circle error-icon"></i>
+                            <span th:errors="*{username}">Username Error</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <div class="input-container">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" th:field="*{email}" class="form-input" placeholder="Enter your email">
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('email')}">
+                            <i class="fas fa-exclamation-circle error-icon"></i>
+                            <span th:errors="*{email}">Email Error</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="input-container">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="password" th:field="*{password}" class="form-input" placeholder="Create a secure password">
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-meter" id="password-strength-meter"></div>
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('password')}">
+                            <i class="fas fa-exclamation-circle error-icon"></i>
+                            <span th:errors="*{password}">Password Error</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <div class="input-container">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" id="confirmPassword" th:field="*{confirmPassword}" class="form-input" placeholder="Confirm your password">
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('confirmPassword')}">
+                            <i class="fas fa-exclamation-circle error-icon"></i>
+                            <span th:errors="*{confirmPassword}">Confirm Error</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">ACTIVATE ACCOUNT</button>
+                </form>
+                
+                <div class="login-link">
+                    <p>Already have an account? <a th:href="@{/login}">Access Portal</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-<form th:action="@{/register}" th:object="${registrationRequest}" method="post">
-  <div>
-    <label>Username:</label>
-    <input type="text" th:field="*{username}"/>
-    <div th:if="${#fields.hasErrors('username')}"
-         th:errors="*{username}">Username Error</div>
-  </div>
+    <!-- Particles.js for background animation -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#00e5ff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#b967ff",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
 
-  <div>
-    <label>Email:</label>
-    <input type="email" th:field="*{email}"/>
-    <div th:if="${#fields.hasErrors('email')}"
-         th:errors="*{email}">Email Error</div>
-  </div>
-
-  <div>
-    <label>Password:</label>
-    <input type="password" th:field="*{password}"/>
-    <div th:if="${#fields.hasErrors('password')}"
-         th:errors="*{password}">Password Error</div>
-  </div>
-
-  <div>
-    <label>Confirm Password:</label>
-    <input type="password" th:field="*{confirmPassword}"/>
-    <div th:if="${#fields.hasErrors('confirmPassword')}"
-         th:errors="*{confirmPassword}">Confirm Error</div>
-  </div>
-
-  <button type="submit">Register</button>
-</form>
-
-<p>Already have an account? <a th:href="@{/login}">Log in here</a>.</p>
+        // Password strength indicator
+        const passwordInput = document.getElementById('password');
+        const strengthMeter = document.getElementById('password-strength-meter');
+        
+        passwordInput.addEventListener('input', function() {
+            const password = passwordInput.value;
+            let strength = 0;
+            
+            // Check password length
+            if (password.length >= 8) strength += 25;
+            
+            // Check for lowercase letters
+            if (/[a-z]/.test(password)) strength += 25;
+            
+            // Check for uppercase letters
+            if (/[A-Z]/.test(password)) strength += 25;
+            
+            // Check for numbers and special characters
+            if (/[0-9]/.test(password)) strength += 15;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 10;
+            
+            // Update the strength meter
+            strengthMeter.style.width = strength + '%';
+            
+            // Update color based on strength
+            if (strength < 40) {
+                strengthMeter.style.background = '#ff4d7d';
+            } else if (strength < 70) {
+                strengthMeter.style.background = '#ffa500';
+            } else {
+                strengthMeter.style.background = '#00e5ff';
+            }
+        });
+    </script>
 </body>
 </html>

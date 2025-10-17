@@ -13,4 +13,9 @@ public class HomeController {
         m.addAttribute("username", p.getName());
         return "home";
     }
+
+    @GetMapping("/sample_resume")
+    public String sampleResume() {
+        return "sample_resume";
+    }
 }
