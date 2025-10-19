@@ -3,7 +3,7 @@
 <head><title>My Resumes</title></head>
 <body>
 <h1>My Resumes</h1>
-<table border="1" cellpadding="6">
+<table>
   <tr><th>ID</th><th>Title</th><th>Type</th><th>Created</th></tr>
   <tr th:each="r : ${resumes}">
     <td th:text="${r.id}"></td>
