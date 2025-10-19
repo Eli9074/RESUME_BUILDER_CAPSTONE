@@ -1,6 +1,6 @@
 package com.cs466.RESUMEBUILDER.controller;
 
-import com.cs466.RESUMEBUILDER.data_transfer_objects.ResumeDto;
+import com.cs466.RESUMEBUILDER.data_transfer_objects.*;
 import com.cs466.RESUMEBUILDER.db_tables.ApplicationType;
 import com.cs466.RESUMEBUILDER.db_tables.Resume;
 import com.cs466.RESUMEBUILDER.service.ResumeService;
@@ -28,21 +28,36 @@ public class ResumeController {
 
   @GetMapping("/new")
   public String newResume(Model model) {
-    model.addAttribute("resume", new ResumeDto());
+    ResumeDto resumeDto = new ResumeDto();
+    JobDto job = new JobDto();
+    job.getResponsibilities().add(new JobResponsibilityDto());
+    // Add one blank item to each list for testing
+    resumeDto.getNewEducations().add(new EducationDto());
+    resumeDto.getNewJobs().add(job);
+    resumeDto.getNewAwards().add(new AwardDto());
+    resumeDto.getNewSoftSkills().add(new SoftSkillDto());
+    resumeDto.getNewHardSkills().add(new HardSkillDto());
+    resumeDto.getNewTechProficiencies().add(new TechProficiencyDto());
+    resumeDto.getNewCertifications().add(new CertificationDto());
+    resumeDto.getNewProjects().add(new ProjectDto());
+
+    model.addAttribute("resumeDto", resumeDto);
     model.addAttribute("types", ApplicationType.values());
     return "new_resume";
   }
 
-  @PostMapping("/new")
-  public String create(@Valid @ModelAttribute("resume") ResumeDto resume,
-                       BindingResult errors,
-                       Principal principal,
-                       Model model) {
+  @PostMapping("/save")
+  public String saveResume(@Valid @ModelAttribute("resumeDto") ResumeDto resumeDto,
+                           BindingResult errors,
+                           Principal principal,
+                           Model model) {
+
     if (errors.hasErrors()) {
       model.addAttribute("types", ApplicationType.values());
       return "new_resume";
     }
-    resumeService.create(principal.getName(), resume);
+
+    resumeService.save(principal.getName(), resumeDto);
     return "redirect:/resume/list";
   }
 

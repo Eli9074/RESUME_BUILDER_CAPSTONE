@@ -38,4 +38,69 @@ public class ResumeDto {
 
     public Boolean getIncludeCoverLetter() { return includeCoverLetter; }
     public void setIncludeCoverLetter(Boolean includeCoverLetter) { this.includeCoverLetter = includeCoverLetter; }
+
+    public List<EducationDto> getNewEducations() {
+        return newEducations;
+    }
+
+    public void setNewEducations(List<EducationDto> newEducations) {
+        this.newEducations = newEducations;
+    }
+
+    public List<JobDto> getNewJobs() {
+        return newJobs;
+    }
+
+    public void setNewJobs(List<JobDto> newJobs) {
+        this.newJobs = newJobs;
+    }
+
+    public List<AwardDto> getNewAwards() {
+        return newAwards;
+    }
+
+    public void setNewAwards(List<AwardDto> newAwards) {
+        this.newAwards = newAwards;
+    }
+
+    public List<SoftSkillDto> getNewSoftSkills() {
+        return newSoftSkills;
+    }
+
+    public void setNewSoftSkills(List<SoftSkillDto> newSoftSkills) {
+        this.newSoftSkills = newSoftSkills;
+    }
+
+    public List<HardSkillDto> getNewHardSkills() {
+        return newHardSkills;
+    }
+
+    public void setNewHardSkills(List<HardSkillDto> newHardSkills) {
+        this.newHardSkills = newHardSkills;
+    }
+
+    public List<TechProficiencyDto> getNewTechProficiencies() {
+        return newTechProficiencies;
+    }
+
+    public void setNewTechProficiencies(List<TechProficiencyDto> newTechProficiencies) {
+        this.newTechProficiencies = newTechProficiencies;
+    }
+
+    public List<CertificationDto> getNewCertifications() {
+        return newCertifications;
+    }
+
+    public void setNewCertifications(List<CertificationDto> newCertifications) {
+        this.newCertifications = newCertifications;
+    }
+
+    public List<ProjectDto> getNewProjects() {
+        return newProjects;
+    }
+
+    public void setNewProjects(List<ProjectDto> newProjects) {
+        this.newProjects = newProjects;
+    }
 }
+
