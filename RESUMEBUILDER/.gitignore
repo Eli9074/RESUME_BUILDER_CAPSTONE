@@ -1,16 +1,16 @@
+# Build output
+build/
+out/
+.gradle/
+
 # Java
 *.class
 *.log
 *.jar
 *.war
 *.ear
-*.iml
 
-# Gradle
-.gradle/
-build/
-out/
-
+# IDEs and Editors
 # IntelliJ IDEA
 .idea/
 *.iws
@@ -20,6 +20,6 @@ out/
 # VS Code
 .vscode/
 
-# OS files
+# OS Files
 .DS_Store
 Thumbs.db
