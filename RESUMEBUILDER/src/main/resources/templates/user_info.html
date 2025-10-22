@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>User Info</title>
+</head>
+<body>
+<h1>User Info</h1>
+
+<form th:action="@{/user-info/save}" th:object="${userInfoDto}" method="post">
+
+  <!-- Education -->
+  <div>
+    <h4>Education</h4>
+    <label>School Name</label>
+    <input type="text" th:field="*{educations[0].schoolName}" />
+
+    <label>Form of Education</label>
+    <input type="text" th:field="*{educations[0].formOfEducation}" />
+
+    <label>Degree</label>
+    <input type="text" th:field="*{educations[0].degree}" />
+
+    <label>Field of Study</label>
+    <input type="text" th:field="*{educations[0].fieldOfStudy}" />
+
+    <label>Location</label>
+    <input type="text" th:field="*{educations[0].location}" />
+
+    <label>Start Date</label>
+    <input type="date" th:field="*{educations[0].startDate}" />
+
+    <label>End Date</label>
+    <input type="date" th:field="*{educations[0].endDate}" />
+  </div>
+
+  <!-- Job -->
+  <div>
+    <h4>Job</h4>
+    <label>Company Name</label>
+    <input type="text" th:field="*{jobs[0].companyName}" />
+
+    <label>Job Title</label>
+    <input type="text" th:field="*{jobs[0].jobTitle}" />
+
+    <label>Start Date</label>
+    <input type="date" th:field="*{jobs[0].startDate}" />
+
+    <label>End Date</label>
+    <input type="date" th:field="*{jobs[0].endDate}" />
+
+    <label>Job Description</label>
+    <input type="text" th:field="*{jobs[0].jobDescription}" />
+
+    <label>Remote</label>
+    <input type="checkbox" th:field="*{jobs[0].remote}" />
+
+    <label>Industry</label>
+    <input type="text" th:field="*{jobs[0].industry}" />
+
+    <label>Location</label>
+    <input type="text" th:field="*{jobs[0].location}" />
+  </div>
+
+  <div>
+    <h5>Job Responsibility</h5>
+    <label>Description</label>
+    <input type="text" th:field="*{jobs[0].responsibilities[0].description}" maxlength="150" required />
+  </div>
+
+  <!-- Award -->
+  <div>
+    <h4>Award</h4>
+    <label>Award Type</label>
+    <input type="text" th:field="*{awards[0].awardType}" maxlength="150" />
+
+    <label>Award Description</label>
+    <input type="text" th:field="*{awards[0].awardDescription}" maxlength="150" />
+
+    <label>Date Received</label>
+    <input type="date" th:field="*{awards[0].dateReceived}" />
+  </div>
+
+  <!-- Certification -->
+  <div>
+    <h4>Certification</h4>
+    <label>Description</label>
+    <input type="text" th:field="*{certifications[0].description}" maxlength="150" />
+
+    <label>Date Received</label>
+    <input type="date" th:field="*{certifications[0].dateReceived}" />
+
+    <label>Date Expired</label>
+    <input type="date" th:field="*{certifications[0].dateExpired}" />
+  </div>
+
+  <!-- Hard Skill -->
+  <div>
+    <h4>Hard Skill</h4>
+    <label>Description</label>
+    <input type="text" th:field="*{hardSkills[0].description}" maxlength="150" required />
+  </div>
+
+  <!-- Soft Skill -->
+  <div>
+    <h4>Soft Skill</h4>
+    <label>Description</label>
+    <input type="text" th:field="*{softSkills[0].description}" maxlength="150" required />
+  </div>
+
+  <!-- Project -->
+  <div>
+    <h4>Project</h4>
+    <label>Project Name</label>
+    <input type="text" th:field="*{projects[0].projectName}" maxlength="150" required />
+
+    <label>Description</label>
+    <input type="text" th:field="*{projects[0].description}" maxlength="150" />
+
+    <label>Contribution</label>
+    <input type="text" th:field="*{projects[0].contribution}" maxlength="150" />
+
+    <label>Project Link</label>
+    <input type="text" th:field="*{projects[0].projectLink}" maxlength="150" />
+  </div>
+
+  <!-- Tech Proficiency -->
+  <div>
+    <h4>Tech Proficiency</h4>
+    <label>Language</label>
+    <input type="text" th:field="*{techProficiencies[0].language}" maxlength="150" required />
+
+    <label>Description</label>
+    <input type="text" th:field="*{techProficiencies[0].description}" maxlength="150" />
+  </div>
+
+  <button type="submit">Save User Info</button>
+</form>
+
+<p><a th:href="@{/save}">Back</a></p>
+</body>
+</html>

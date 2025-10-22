@@ -58,6 +58,137 @@ public class AppUser {
     )
     private Set<Role> roles = new HashSet<>();
 
+    // ===== Default resume data for this user =====
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_education",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "education_id")
+    )
+    private Set<Education> defaultEducations = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_job",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "job_id")
+    )
+    private Set<Job> defaultJobs = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_award",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "award_id")
+    )
+    private Set<Award> defaultAwards = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_soft_skill",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "soft_skill_id")
+    )
+    private Set<SoftSkill> defaultSoftSkills = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_hard_skill",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "hard_skill_id")
+    )
+    private Set<HardSkill> defaultHardSkills = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_tech_proficiency",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "tech_proficiency_id")
+    )
+    private Set<TechProficiency> defaultTechProficiencies = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_certification",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "certification_id")
+    )
+    private Set<Certification> defaultCertifications = new HashSet<>();
+
+    @ManyToMany
+    @JoinTable(
+            name = "user_project",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "project_id")
+    )
+    private Set<Project> defaultProjects = new HashSet<>();
+
+    public void addDefaultEducation(Education education) {
+        this.defaultEducations.add(education);
+    }
+
+    public void removeDefaultEducation(Education education) {
+        this.defaultEducations.remove(education);
+    }
+
+    public void addDefaultJob(Job job) {
+        this.defaultJobs.add(job);
+    }
+
+    public void removeDefaultJob(Job job) {
+        this.defaultJobs.remove(job);
+    }
+
+    public void addDefaultAward(Award award) {
+        this.defaultAwards.add(award);
+    }
+
+    public void removeDefaultAward(Award award) {
+        this.defaultAwards.remove(award);
+    }
+
+    public void addDefaultSoftSkill(SoftSkill skill) {
+        this.defaultSoftSkills.add(skill);
+    }
+
+    public void removeDefaultSoftSkill(SoftSkill skill) {
+        this.defaultSoftSkills.remove(skill);
+    }
+
+    public void addDefaultHardSkill(HardSkill skill) {
+        this.defaultHardSkills.add(skill);
+    }
+
+    public void removeDefaultHardSkill(HardSkill skill) {
+        this.defaultHardSkills.remove(skill);
+    }
+
+    public void addDefaultTechProficiency(TechProficiency tech) {
+        this.defaultTechProficiencies.add(tech);
+    }
+
+    public void removeDefaultTechProficiency(TechProficiency tech) {
+        this.defaultTechProficiencies.remove(tech);
+    }
+
+    public void addDefaultCertification(Certification cert) {
+        this.defaultCertifications.add(cert);
+    }
+
+    public void removeDefaultCertification(Certification cert) {
+        this.defaultCertifications.remove(cert);
+    }
+
+    public void addDefaultProject(Project project) {
+        this.defaultProjects.add(project);
+    }
+
+    public void removeDefaultProject(Project project) {
+        this.defaultProjects.remove(project);
+    }
+
+
     public String getUsername() {
         return username;
     }
@@ -152,5 +283,69 @@ public class AppUser {
 
     public void setPronouns(String pronouns) {
         this.pronouns = pronouns;
+    }
+
+    public Set<Education> getDefaultEducations() {
+        return defaultEducations;
+    }
+
+    public void setDefaultEducations(Set<Education> defaultEducations) {
+        this.defaultEducations = defaultEducations;
+    }
+
+    public Set<Job> getDefaultJobs() {
+        return defaultJobs;
+    }
+
+    public void setDefaultJobs(Set<Job> defaultJobs) {
+        this.defaultJobs = defaultJobs;
+    }
+
+    public Set<Award> getDefaultAwards() {
+        return defaultAwards;
+    }
+
+    public void setDefaultAwards(Set<Award> defaultAwards) {
+        this.defaultAwards = defaultAwards;
+    }
+
+    public Set<TechProficiency> getDefaultTechProficiencies() {
+        return defaultTechProficiencies;
+    }
+
+    public void setDefaultTechProficiencies(Set<TechProficiency> defaultTechProficiencies) {
+        this.defaultTechProficiencies = defaultTechProficiencies;
+    }
+
+    public Set<HardSkill> getDefaultHardSkills() {
+        return defaultHardSkills;
+    }
+
+    public void setDefaultHardSkills(Set<HardSkill> defaultHardSkills) {
+        this.defaultHardSkills = defaultHardSkills;
+    }
+
+    public Set<SoftSkill> getDefaultSoftSkills() {
+        return defaultSoftSkills;
+    }
+
+    public void setDefaultSoftSkills(Set<SoftSkill> defaultSoftSkills) {
+        this.defaultSoftSkills = defaultSoftSkills;
+    }
+
+    public Set<Certification> getDefaultCertifications() {
+        return defaultCertifications;
+    }
+
+    public void setDefaultCertifications(Set<Certification> defaultCertifications) {
+        this.defaultCertifications = defaultCertifications;
+    }
+
+    public Set<Project> getDefaultProjects() {
+        return defaultProjects;
+    }
+
+    public void setDefaultProjects(Set<Project> defaultProjects) {
+        this.defaultProjects = defaultProjects;
     }
 }

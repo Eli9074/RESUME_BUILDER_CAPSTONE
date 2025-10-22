@@ -1,15 +1,20 @@
-# None of this is used yet, but I will switch to using this eventually
+version: "3.9"  # version is optional, but kept for clarity
 
-#  version: "3.8"
-#  services:
-#    db:
-#      image: postgres:15
-#      environment:
-#        POSTGRES_USER: security_user
-#        POSTGRES_PASSWORD: secret_password
-#        POSTGRES_DB: security_db
-#      ports:
-#        - "5432:5432"
-#      volumes:
-#        - pgdata:/var/lib/postgresql/data
-#        - ./scripts/init-data.sql:/docker-entrypoint-initdb.d/init-data.sql
+services:
+  mysql_db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root           # root password
+      MYSQL_DATABASE: security_db
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: fantasticfour             # non-root user password
+    ports:
+      - "3306:3306"                       # map container port to host
+    volumes:
+      - mysql_data:/var/lib/mysql         # persist data
+      - ./docker/mysql/init-data.sql:/docker-entrypoint-initdb.d/init-data.sql:ro  # optional init script
+
+volumes:
+  mysql_data:
