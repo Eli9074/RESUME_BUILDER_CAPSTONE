@@ -1,9 +1,130 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+
+<link rel="stylesheet" th:href="@{~/css/admin.css}">
 <head><title>Admin Dashboard</title></head>
 <body>
-<h1>Admin Dashboard</h1>
-<p>Only visible to users with ROLE_ADMIN.</p>
-<a th:href="@{/logout}">Logout</a>
+<div class="quantum-grid"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="logo-text">QuantumAdmin</div>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">AD</div>
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </header>
+        
+        <main>
+            <h1 class="dashboard-title">Admin Dashboard</h1>
+            <div class="admin-badge">ROLE_ADMIN ACCESS</div>
+            
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        Analytics Overview
+                    </h2>
+                    <div class="card-content">
+                        <p>Monitor system performance and user engagement metrics in real-time with quantum-enhanced analytics.</p>
+                        <div class="stats-container">
+                            <div class="stat">
+                                <div class="stat-value">2.4K</div>
+                                <div class="stat-label">Active Users</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">98.7%</div>
+                                <div class="stat-label">Uptime</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">3.2s</div>
+                                <div class="stat-label">Avg. Response</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title">
+                        <div class="card-icon">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        User Management
+                    </h2>
+                    <div class="card-content">
+                        <p>Manage user accounts, permissions, and access levels with quantum-secured authentication protocols.</p>
+                        <div class="stats-container">
+                            <div class="stat">
+                                <div class="stat-value">42</div>
+                                <div class="stat-label">New Users</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5</div>
+                                <div class="stat-label">Admins</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title">
+                        <div class="card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        Security Center
+                    </h2>
+                    <div class="card-content">
+                        <p>Monitor security events and configure quantum-resistant encryption for maximum data protection.</p>
+                        <div class="stats-container">
+                            <div class="stat">
+                                <div class="stat-value">0</div>
+                                <div class="stat-label">Threats</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">256</div>
+                                <div class="stat-label">Encrypted</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">100%</div>
+                                <div class="stat-label">Secure</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Quantum Admin Dashboard</p>
+        </footer>
+    </div>
+
+    <script>
+       
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.borderColor = 'var(--quantum-accent)';
+                this.style.boxShadow = `0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px var(--quantum-accent-glow)`;
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.borderColor = 'var(--quantum-border)';
+                this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
+            });
+        });
+    </script>
 </body>
-</html>
+</link>

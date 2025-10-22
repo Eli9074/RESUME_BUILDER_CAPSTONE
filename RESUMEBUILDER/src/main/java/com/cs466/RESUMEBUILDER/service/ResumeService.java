@@ -1,10 +1,9 @@
 package com.cs466.RESUMEBUILDER.service;
 
 import com.cs466.RESUMEBUILDER.data_transfer_objects.ResumeDto;
-import com.cs466.RESUMEBUILDER.db_tables.AppUser;
-import com.cs466.RESUMEBUILDER.db_tables.Resume;
-import com.cs466.RESUMEBUILDER.repositories.AppUserRepository;
-import com.cs466.RESUMEBUILDER.repositories.ResumeRepository;
+import com.cs466.RESUMEBUILDER.db_tables.*;
+import com.cs466.RESUMEBUILDER.entity_mappers.*;
+import com.cs466.RESUMEBUILDER.repositories.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,30 +12,43 @@ import java.util.List;
 @Service
 public class ResumeService {
 
-  private final ResumeRepository resumeRepo;
-  private final AppUserRepository userRepo;
+  private final AppUserRepository appUserRepository;
+  private final ResumeRepository resumeRepository;
 
-  public ResumeService(ResumeRepository resumeRepo, AppUserRepository userRepo) {
-    this.resumeRepo = resumeRepo;
-    this.userRepo = userRepo;
-  }
+
+    public ResumeService(AppUserRepository appUserRepository,
+                       ResumeRepository resumeRepository) {
+    this.appUserRepository = appUserRepository;
+    this.resumeRepository = resumeRepository;
+    }
 
   @Transactional
-  public Long create(String username, ResumeDto dto) {
-    AppUser user = userRepo.findUserByUsername(username)
-        .orElseThrow(() -> new IllegalArgumentException("User not found: " + username));
+  public void save(String username, ResumeDto dto) {
+    AppUser user = appUserRepository.findUserByUsername(username)
+            .orElseThrow(() -> new RuntimeException("User not found"));
 
-    Resume r = new Resume();
-    r.setUser(user);
-    r.setTitle(dto.getTitle());
-    r.setApplicationType(dto.getApplicationType());
-    r.setIncludeCoverLetter(Boolean.TRUE.equals(dto.getIncludeCoverLetter()));
+    Resume resume = new Resume();
+    resume.setUser(user);
+    resume.setTitle(dto.getTitle());
+    resume.setApplicationType(dto.getApplicationType());
+    resume.setIncludeCoverLetter(dto.getIncludeCoverLetter());
 
-    return resumeRepo.save(r).getId();
+    // Example: mapping each list of DTOs to entities
+    dto.getNewEducations().forEach(eDto -> resume.addEducation(EducationMapper.toEntity(eDto, user)));
+    dto.getNewAwards().forEach(aDto -> resume.addAward(AwardMapper.toEntity(aDto, user)));
+    dto.getNewHardSkills().forEach(hDto -> resume.addHardSkill(HardSkillMapper.toEntity(hDto, user)));
+    dto.getNewSoftSkills().forEach(sDto -> resume.addSoftSkill(SoftSkillMapper.toEntity(sDto, user)));
+    dto.getNewTechProficiencies().forEach(tDto -> resume.addTechProficiency(TechProficiencyMapper.toEntity(tDto, user)));
+    dto.getNewCertifications().forEach(cDto -> resume.addCertification(CertificationMapper.toEntity(cDto, user)));
+    dto.getNewProjects().forEach(pDto -> resume.addProject(ProjectMapper.toEntity(pDto, user)));
+    dto.getNewJobs().forEach(jobDto -> resume.addJob(JobMapper.toEntity(jobDto, user)));
+
+    resumeRepository.save(resume);
   }
+
 
   @Transactional(readOnly = true)
   public List<Resume> findResumeByUsername(String username) {
-    return resumeRepo.findByUser_Username(username);
+    return resumeRepository.findByUser_Username(username);
   }
 }

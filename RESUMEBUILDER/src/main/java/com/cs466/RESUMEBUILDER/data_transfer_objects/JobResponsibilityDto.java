@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Size;
 
 public class JobResponsibilityDto {
 
-    @NotNull
     private Long jobId; // References the Job this responsibility belongs to
 
     @NotBlank

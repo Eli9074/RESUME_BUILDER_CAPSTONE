@@ -1,75 +1,148 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-  <title>New Resume</title>
-  <!-- CSRF tokens provided by Spring Security for AJAX requests -->
-  <meta name="_csrf" th:content="${_csrf.token}" />
-  <meta name="_csrf_header" th:content="${_csrf.headerName}" />
-</head>
+<head><title>New Resume</title></head>
 <body>
 <h1>Create a New Resume</h1>
-<form th:action="@{/resume/new}" th:object="${resume}" method="post">
-  <div>
-    <label>Title</label><br/>
-    <input th:field="*{title}" placeholder="Software Engineer Resume"/>
-    <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
-  </div>
-  <div>
-    <label>Application Type</label><br/>
-    <select th:field="*{applicationType}">
-      <option th:each="t : ${types}" th:value="${t}" th:text="${t}"></option>
-    </select>
-  </div>
-  <div>
-    <input type="checkbox" th:field="*{includeCoverLetter}"/> Include Cover Letter
-  </div>
-  <button type="submit">Save</button>
-  <button type="button" id="buildPdf">Build PDF</button>
-</form>
-<p><a th:href="@{/home}">Back</a></p>
-<script>
-  document.getElementById('buildPdf').addEventListener('click', async function () {
-    const title = document.querySelector('[name="title"]').value || '';
-    const body = (document.querySelector('[name="body"]') ? document.querySelector('[name="body"]').value : '') || '';
-    const formData = new URLSearchParams();
-    formData.append('title', title);
-    formData.append('body', body);
-    try {
-      // read CSRF token/header populated by Thymeleaf/Spring Security
-      const csrfTokenMeta = document.querySelector('meta[name="_csrf"]');
-      const csrfHeaderMeta = document.querySelector('meta[name="_csrf_header"]');
-      const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
-      if (csrfTokenMeta && csrfHeaderMeta) {
-        headers[csrfHeaderMeta.getAttribute('content')] = csrfTokenMeta.getAttribute('content');
-      }
+<form th:action="@{/resume/save}" th:object="${resumeDto}" method="post">
 
-      const resp = await fetch('/latex/convert', {
-        method: 'POST',
-        headers: headers,
-        body: formData.toString()
-      });
-      if (!resp.ok) {
-        const text = await resp.text();
-        throw new Error(text || 'Failed to build');
-      }
-      const blob = await resp.blob();
-      // determine filename from content-disposition if present
-      const cd = resp.headers.get('content-disposition') || '';
-      let filename = 'output';
-      const m = /filename=(?:"?)([^;"\']+)/.exec(cd);
-      if (m) filename = m[1].replace(/\"/g, '');
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      alert('PDF build failed: ' + e.message);
-    }
-  });
-</script>
+  <label>Resume Title</label>
+  <input type="text" th:field="*{title}" />
+
+  <label>Application Type</label>
+  <select th:field="*{applicationType}">
+    <option th:each="type : ${types}" th:value="${type}" th:text="${type}"></option>
+  </select>
+
+  <!-- Education -->
+  <div>
+    <h4>Education</h4>
+    <label>School Name</label>
+    <input type="text" th:field="*{newEducations[0].schoolName}" />
+
+    <label>Form of Education</label>
+    <input type="text" th:field="*{newEducations[0].formOfEducation}" />
+
+    <label>Degree</label>
+    <input type="text" th:field="*{newEducations[0].degree}" />
+
+    <label>Field of Study</label>
+    <input type="text" th:field="*{newEducations[0].fieldOfStudy}" />
+
+    <label>Location</label>
+    <input type="text" th:field="*{newEducations[0].location}" />
+
+    <label>Start Date</label>
+    <input type="date" th:field="*{newEducations[0].startDate}" />
+
+    <label>End Date</label>
+    <input type="date" th:field="*{newEducations[0].endDate}" />
+  </div>
+
+  <!-- Job -->
+  <div>
+    <h4>Job</h4>
+    <label>Company Name</label>
+    <input type="text" th:field="*{newJobs[0].companyName}" />
+
+    <label>Job Title</label>
+    <input type="text" th:field="*{newJobs[0].jobTitle}" />
+
+    <label>Start Date</label>
+    <input type="date" th:field="*{newJobs[0].startDate}" />
+
+    <label>End Date</label>
+    <input type="date" th:field="*{newJobs[0].endDate}" />
+
+    <label>Job Description</label>
+    <input type="text" th:field="*{newJobs[0].jobDescription}" />
+
+    <label>Remote</label>
+    <input type="checkbox" th:field="*{newJobs[0].remote}" />
+
+    <label>Industry</label>
+    <input type="text" th:field="*{newJobs[0].industry}" />
+
+    <label>Location</label>
+    <input type="text" th:field="*{newJobs[0].location}" />
+  </div>
+
+  <div>
+    <h5>Job Responsibility</h5>
+
+    <label>Description</label>
+    <input type="text" th:field="*{newJobs[0].responsibilities[0].description}" maxlength="150" required />
+  </div>
+
+
+  <div>
+    <h4>Award</h4>
+
+    <label>Award Type</label>
+    <input type="text" th:field="*{newAwards[0].awardType}" maxlength="150" />
+
+    <label>Award Description</label>
+    <input type="text" th:field="*{newAwards[0].awardDescription}" maxlength="150" />
+
+    <label>Date Received</label>
+    <input type="date" th:field="*{newAwards[0].dateReceived}" />
+  </div>
+
+  <div>
+    <h4>Certification</h4>
+
+    <label>Description</label>
+    <input type="text" th:field="*{newCertifications[0].description}" maxlength="150" />
+
+    <label>Date Received</label>
+    <input type="date" th:field="*{newCertifications[0].dateReceived}" />
+
+    <label>Date Expired</label>
+    <input type="date" th:field="*{newCertifications[0].dateExpired}" />
+  </div>
+
+  <div>
+    <h4>Hard Skill</h4>
+
+    <label>Description</label>
+    <input type="text" th:field="*{newHardSkills[0].description}" maxlength="150" required />
+  </div>
+
+  <div>
+    <h4>Soft Skill</h4>
+
+    <label>Description</label>
+    <input type="text" th:field="*{newSoftSkills[0].description}" maxlength="150" required />
+  </div>
+
+  <div>
+    <h4>Project</h4>
+
+    <label>Project Name</label>
+    <input type="text" th:field="*{newProjects[0].projectName}" maxlength="150" required />
+
+    <label>Description</label>
+    <input type="text" th:field="*{newProjects[0].description}" maxlength="150" />
+
+    <label>Contribution</label>
+    <input type="text" th:field="*{newProjects[0].contribution}" maxlength="150" />
+
+    <label>Project Link</label>
+    <input type="text" th:field="*{newProjects[0].projectLink}" maxlength="150" />
+  </div>
+
+  <div>
+    <h4>Tech Proficiency</h4>
+
+    <label>Language</label>
+    <input type="text" th:field="*{newTechProficiencies[0].language}" maxlength="150" required />
+
+    <label>Description</label>
+    <input type="text" th:field="*{newTechProficiencies[0].description}" maxlength="150" />
+  </div>
+
+  <button type="submit">Save Resume</button>
+</form>
+
+<p><a th:href="@{/home}">Back</a></p>
 </body>
 </html>

@@ -71,6 +71,11 @@ In VS Code: install **Extension Pack for Java** + **Spring Boot Extension Pack**
 - By default, the app uses an **in-memory H2 database** (great for local development).
 - Data resets each time you restart the app.
 
+### DOCKER DATABASE
+Run commands 
+- First Time: docker-compose up -d
+- Other times: docker-compose start and docker-compose stop
+
 #### H2 Console
 You can explore the database in the browser:
 
