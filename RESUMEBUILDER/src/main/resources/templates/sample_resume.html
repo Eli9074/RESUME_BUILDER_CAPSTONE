@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sample Resume - Clara Example</title>
+  <meta name="_csrf" th:content="${_csrf.token}" />
+  <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; max-width: 800px; margin: 32px auto; color: #222 }
+    header { border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 18px }
+    h1 { margin: 0; font-size: 28px }
+    .contact { color:#666; margin-top:6px }
+    section { margin-bottom: 16px }
+    .section-title { font-weight: bold; margin-bottom: 6px }
+    .job { margin-bottom: 10px }
+    .job .title { font-weight: 600 }
+    .skills { display:flex; gap:8px; flex-wrap:wrap }
+    .skill { background:#f2f2f2; padding:4px 8px; border-radius:4px }
+    button { margin-right:8px }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Clara Example</h1>
+  <div class="contact">clara@example.com &middot; (555) 555-5555 &middot; San Francisco, CA</div>
+</header>
+
+<section>
+  <div class="section-title">Summary</div>
+  <div>Passionate software engineer with 5+ years building web applications and automation tools. Strong Java and Spring experience, comfortable with LaTeX generation and PDF workflows.</div>
+</section>
+
+<section>
+  <div class="section-title">Experience</div>
+  <div class="job">
+    <div class="title">Senior Software Engineer — Acme Corp</div>
+    <div class="meta">Jan 2022 — Present • San Francisco, CA</div>
+    <ul>
+      <li>Led a team building a Spring Boot microservice used by 100k+ users.</li>
+      <li>Designed and implemented a server-side PDF generation pipeline for exporting user resumes.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="title">Software Engineer — OpenSource Inc</div>
+    <div class="meta">Jun 2018 — Dec 2021 • Remote</div>
+    <ul>
+      <li>Implemented REST APIs and improved test coverage. Reduced response times by 30%.</li>
+      <li>Maintained CI/CD pipelines and documentation.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Education</div>
+  <div>B.S. in Computer Science — University of Example (2014 — 2018)</div>
+</section>
+
+<section>
+  <div class="section-title">Skills</div>
+  <div class="skills">
+    <div class="skill">Java</div>
+    <div class="skill">Spring Boot</div>
+    <div class="skill">Thymeleaf</div>
+    <div class="skill">LaTeX</div>
+    <div class="skill">SQL</div>
+    <div class="skill">Docker</div>
+  </div>
+</section>
+
+<section>
+  <button id="buildPdf">Build PDF</button>
+  <a href="/home">Back</a>
+</section>
+
+<script>
+  document.getElementById('buildPdf').addEventListener('click', async function () {
+    // gather a basic title and a concatenated body from visible fields
+    const title = document.querySelector('h1').innerText || 'Resume';
+    // create a simple body text from the page
+    function textOf(selector) { const el = document.querySelector(selector); return el ? el.innerText.trim() : ''; }
+    const bodyParts = [ textOf('header'), textOf('section:nth-of-type(1)'), textOf('section:nth-of-type(2)'), textOf('section:nth-of-type(3)'), textOf('section:nth-of-type(4)') ];
+    const body = bodyParts.filter(Boolean).join('\n\n');
+
+    const formData = new URLSearchParams();
+    formData.append('title', title);
+    formData.append('body', body);
+
+    const csrfTokenMeta = document.querySelector('meta[name="_csrf"]');
+    const csrfHeaderMeta = document.querySelector('meta[name="_csrf_header"]');
+    const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
+    if (csrfTokenMeta && csrfHeaderMeta) {
+      headers[csrfHeaderMeta.getAttribute('content')] = csrfTokenMeta.getAttribute('content');
+    }
+
+    try {
+      const resp = await fetch('/latex/convert', { method: 'POST', headers, body: formData.toString() });
+      if (!resp.ok) {
+        const text = await resp.text();
+        alert('Build failed:\n' + text);
+        return;
+      }
+      const blob = await resp.blob();
+      const cd = resp.headers.get('content-disposition') || '';
+      let filename = 'output.pdf';
+      const m = /filename=(?:"?)([^;"\']+)/.exec(cd);
+      if (m) filename = m[1].replace(/\"/g, '');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    } catch (e) {
+      alert('PDF build failed: ' + e.message);
+    }
+  });
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ public class AwardService {
 
     // Keep it same style as EducationService
     public List<Award> findAwardsByUserId(Long userId) {
-   
+        // NOTE: Award has @ManyToOne AppUser user; so use property navigation
         return awardRepository.findAllByUser_Id(userId);
     }
 }
