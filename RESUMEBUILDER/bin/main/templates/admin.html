@@ -119,7 +119,7 @@
         function createParticles() {
             const particlesContainer = document.getElementById('particles');
             
-            // NULL CHECK AT THE BEGINNING 
+            
             if (!particlesContainer) {
                 console.log("Particles container not found yet");
                 return;
@@ -153,7 +153,7 @@
                 particle.style.backgroundColor = colorChoice;
                 particle.style.boxShadow = `0 0 10px ${colorChoice === 'var(--quantum-accent)' ? 'var(--quantum-accent-glow)' : 'var(--quantum-purple-glow)'}`;
                 
-                // Now this is safe because we checked above
+               
                 particlesContainer.appendChild(particle);
             }
         }
