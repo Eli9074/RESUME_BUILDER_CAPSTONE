@@ -1,3 +1,4 @@
+
 :root {
             --quantum-primary: #0f0f23;
             --quantum-secondary: #1a1a2e;
@@ -249,4 +250,108 @@
                 flex-direction: column;
                 gap: 15px;
             }
+        }
+
+
+
+        .quantum-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--quantum-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--quantum-accent-glow);
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Additional card styles for new components */
+        .notification-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .notification-list li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(0, 255, 255, 0.05);
+            border-left: 3px solid var(--quantum-accent);
+            border-radius: 4px;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--quantum-purple);
+            color: var(--quantum-purple);
+            padding: 6px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .action-btn:hover {
+            background: var(--quantum-purple);
+            color: var(--quantum-primary);
+            box-shadow: 0 0 10px var(--quantum-purple-glow);
+        }
+
+        /* Performance metrics styles */
+        .performance-chart {
+            height: 120px;
+            margin-top: 15px;
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--quantum-accent), var(--quantum-purple));
+            border-radius: 3px 3px 0 0;
+            min-height: 10px;
+            position: relative;
+        }
+
+        .chart-bar::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: var(--quantum-text);
         }

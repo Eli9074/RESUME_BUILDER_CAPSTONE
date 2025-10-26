@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 
-<link rel="stylesheet" th:href="@{~/css/admin.css}">
 <link rel="stylesheet" href="../static/css/admin.css">
-
 <head><title>Admin Dashboard</title></head>
 <body>
-<div class="quantum-grid"></div>
+ 
+    <div class="quantum-particles" id="particles"></div>
+    <div class="quantum-grid"></div>
     
     <div class="container">
         <header>
@@ -115,11 +115,57 @@
     </div>
 
     <script>
-       
+        // Create floating particles 
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            
+            // NULL CHECK AT THE BEGINNING 
+            if (!particlesContainer) {
+                console.log("Particles container not found yet");
+                return;
+            }
+            
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                particle.style.left = `${left}%`;
+                particle.style.top = `${top}%`;
+                
+                // Random size
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 15;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random color (cyan or purple)
+                const colorChoice = Math.random() > 0.5 ? 'var(--quantum-accent)' : 'var(--quantum-purple)';
+                particle.style.backgroundColor = colorChoice;
+                particle.style.boxShadow = `0 0 10px ${colorChoice === 'var(--quantum-accent)' ? 'var(--quantum-accent-glow)' : 'var(--quantum-purple-glow)'}`;
+                
+                // Now this is safe because we checked above
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize particles when page loads
+        document.addEventListener('DOMContentLoaded', createParticles);
+        
+        // Card hover effects
         document.querySelectorAll('.card').forEach(card => {
             card.addEventListener('mouseenter', function() {
                 this.style.borderColor = 'var(--quantum-accent)';
-                this.style.boxShadow = `0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px var(--quantum-accent-glow)`;
+                this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px var(--quantum-accent-glow)';
             });
             
             card.addEventListener('mouseleave', function() {
