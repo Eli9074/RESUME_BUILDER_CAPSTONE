@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <link rel="stylesheet" href="../static/css/user-info.css">
-<!-- Week 1-->
+  <title>User Information</title>
+   <link rel="stylesheet" th:href="@{~/css/user-info.css}">
+   <link rel="stylesheet" href="../static/css/user-info.css">
+    
 </head>
 <body>
   <div class="container">
@@ -85,68 +87,94 @@
         <input type="date" th:field="*{awards[0].dateReceived}" />
       </div>
 
+      <!-- Certification -->
+      <div class="form-section">
+        <h4>Certification</h4>
+        <label>Description</label>
+        <input type="text" th:field="*{certifications[0].description}" maxlength="150" />
+
+        <label>Date Received</label>
+        <input type="date" th:field="*{certifications[0].dateReceived}" />
+
+        <label>Date Expired</label>
+        <input type="date" th:field="*{certifications[0].dateExpired}" />
+      </div>
+
+      <!-- Hard Skill -->
+      <div class="form-section">
+        <h4>Hard Skill</h4>
+        <label>Description</label>
+        <input type="text" th:field="*{hardSkills[0].description}" maxlength="150" required />
+      </div>
+
+      <!-- Soft Skill -->
+      <div class="form-section">
+        <h4>Soft Skill</h4>
+        <label>Description</label>
+        <input type="text" th:field="*{softSkills[0].description}" maxlength="150" required />
+      </div>
+
+      <!-- Project -->
+      <div class="form-section">
+        <h4>Project</h4>
+        <label>Project Name</label>
+        <input type="text" th:field="*{projects[0].projectName}" maxlength="150" required />
+
+        <label>Description</label>
+        <input type="text" th:field="*{projects[0].description}" maxlength="150" />
+
+        <label>Contribution</label>
+        <input type="text" th:field="*{projects[0].contribution}" maxlength="150" />
+
+        <label>Project Link</label>
+        <input type="text" th:field="*{projects[0].projectLink}" maxlength="150" />
+      </div>
+
+      <!-- Tech Proficiency -->
+      <div class="form-section">
+        <h4>Tech Proficiency</h4>
+        <label>Language</label>
+        <input type="text" th:field="*{techProficiencies[0].language}" maxlength="150" required />
+
+        <label>Description</label>
+        <input type="text" th:field="*{techProficiencies[0].description}" maxlength="150" />
+      </div>
+
+      <button type="submit" class="submit-btn">Save User Info</button>
     </form>
-  </div>
-</body>
-</html>
 
-<!-- Next Week will start from here-->
-  <!-- Certification -->
-  <div>
-    <h4>Certification</h4>
-    <label>Description</label>
-    <input type="text" th:field="*{certifications[0].description}" maxlength="150" />
-
-    <label>Date Received</label>
-    <input type="date" th:field="*{certifications[0].dateReceived}" />
-
-    <label>Date Expired</label>
-    <input type="date" th:field="*{certifications[0].dateExpired}" />
+    <a th:href="@{/save}" class="back-link">Back</a>
   </div>
 
-  <!-- Hard Skill -->
-  <div>
-    <h4>Hard Skill</h4>
-    <label>Description</label>
-    <input type="text" th:field="*{hardSkills[0].description}" maxlength="150" required />
-  </div>
+  <script>
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      if (!particlesContainer) return;
+      
+      const particleCount = 25;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        particle.style.left = `${left}%`;
+        particle.style.top = `${top}%`;
+        
+        const size = Math.random() * 3 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        const delay = Math.random() * 15;
+        const duration = Math.random() * 10 + 20;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
 
-  <!-- Soft Skill -->
-  <div>
-    <h4>Soft Skill</h4>
-    <label>Description</label>
-    <input type="text" th:field="*{softSkills[0].description}" maxlength="150" required />
-  </div>
-
-  <!-- Project -->
-  <div>
-    <h4>Project</h4>
-    <label>Project Name</label>
-    <input type="text" th:field="*{projects[0].projectName}" maxlength="150" required />
-
-    <label>Description</label>
-    <input type="text" th:field="*{projects[0].description}" maxlength="150" />
-
-    <label>Contribution</label>
-    <input type="text" th:field="*{projects[0].contribution}" maxlength="150" />
-
-    <label>Project Link</label>
-    <input type="text" th:field="*{projects[0].projectLink}" maxlength="150" />
-  </div>
-
-  <!-- Tech Proficiency -->
-  <div>
-    <h4>Tech Proficiency</h4>
-    <label>Language</label>
-    <input type="text" th:field="*{techProficiencies[0].language}" maxlength="150" required />
-
-    <label>Description</label>
-    <input type="text" th:field="*{techProficiencies[0].description}" maxlength="150" />
-  </div>
-
-   <button type="submit" class="submit-btn">Save User Info</button>
-</form>
-
-<a th:href="@{/save}" class="back-link">Back</a>
+    document.addEventListener('DOMContentLoaded', createParticles);
+  </script>
 </body>
 </html>

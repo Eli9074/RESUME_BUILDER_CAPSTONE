@@ -1,122 +1,159 @@
    :root {
-      --quantum-primary: #0f0f23;
-      --quantum-secondary: #1a1a2e;
-      --quantum-accent: #00ffff;
-      --quantum-accent-glow: rgba(0, 255, 255, 0.5);
-      --quantum-purple: #9d4edd;
-      --quantum-text: #e0e0e0;
-      --quantum-border: rgba(0, 255, 255, 0.2);
-    }
+  --quantum-primary: #0f0f23;
+  --quantum-secondary: #1a1a2e;
+  --quantum-accent: #00ffff;
+  --quantum-accent-glow: rgba(0, 255, 255, 0.5);
+  --quantum-purple: #9d4edd;
+  --quantum-text: #e0e0e0;
+  --quantum-border: rgba(0, 255, 255, 0.2);
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
-    body {
-      background-color: var(--quantum-primary);
-      color: var(--quantum-text);
-      min-height: 100vh;
-      padding: 20px;
-      line-height: 1.6;
-    }
+body {
+  background-color: var(--quantum-primary);
+  color: var(--quantum-text);
+  min-height: 100vh;
+  padding: 20px;
+  line-height: 1.6;
+}
 
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      background: var(--quantum-secondary);
-      border-radius: 15px;
-      padding: 30px;
-      border: 1px solid var(--quantum-border);
-      box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
-    }
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--quantum-secondary);
+  border-radius: 15px;
+  padding: 30px;
+  border: 1px solid var(--quantum-border);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+}
 
-    h1 {
-      text-align: center;
-      color: var(--quantum-accent);
-      margin-bottom: 30px;
-      font-size: 2.5em;
-      text-shadow: 0 0 10px var(--quantum-accent-glow);
-    }
+h1 {
+  text-align: center;
+  color: var(--quantum-accent);
+  margin-bottom: 30px;
+  font-size: 2.5em;
+  text-shadow: 0 0 10px var(--quantum-accent-glow);
+}
 
-    h4 {
-      color: var(--quantum-accent);
-      margin: 30px 0 15px 0;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--quantum-accent);
-    }
+h4 {
+  color: var(--quantum-accent);
+  margin: 30px 0 15px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--quantum-accent);
+}
 
-    h5 {
-      color: var(--quantum-purple);
-      margin: 20px 0 10px 0;
-      font-size: 1.2em;
-    }
+h5 {
+  color: var(--quantum-purple);
+  margin: 20px 0 10px 0;
+  font-size: 1.2em;
+}
 
-    .form-section {
-      background: rgba(255, 255, 255, 0.05);
-      padding: 25px;
-      border-radius: 10px;
-      margin-bottom: 25px;
-      border-left: 4px solid var(--quantum-accent);
-    }
+.form-section {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  border-left: 4px solid var(--quantum-accent);
+}
 
-    label {
-      display: block;
-      margin: 12px 0 6px 0;
-      font-weight: 600;
-      color: var(--quantum-text);
-    }
+label {
+  display: block;
+  margin: 12px 0 6px 0;
+  font-weight: 600;
+  color: var(--quantum-text);
+}
 
-    input[type="text"],
-    input[type="date"] {
-      width: 100%;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 2px solid var(--quantum-border);
-      border-radius: 6px;
-      color: var(--quantum-text);
-      font-size: 16px;
-    }
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--quantum-border);
+  border-radius: 6px;
+  color: var(--quantum-text);
+  font-size: 16px;
+}
 
-    input[type="text"]:focus,
-    input[type="date"]:focus {
-      border-color: var(--quantum-accent);
-      outline: none;
-      box-shadow: 0 0 8px var(--quantum-accent-glow);
-    }
+input[type="text"]:focus,
+input[type="date"]:focus {
+  border-color: var(--quantum-accent);
+  outline: none;
+  box-shadow: 0 0 8px var(--quantum-accent-glow);
+}
 
-    .checkbox-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 10px 0;
-    }
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
 
-    .checkbox-group input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-    }
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
 
-    .submit-btn {
-      background: linear-gradient(135deg, var(--quantum-accent), var(--quantum-purple));
-      color: var(--quantum-primary);
-      padding: 12px 30px;
-      border: none;
-      border-radius: 6px;
-      font-size: 18px;
-      font-weight: 600;
-      cursor: pointer;
-      margin: 20px 0;
-      width: 100%;
-    }
+.submit-btn {
+  background: linear-gradient(135deg, var(--quantum-accent), var(--quantum-purple));
+  color: var(--quantum-primary);
+  padding: 12px 30px;
+  border: none;
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 20px 0;
+  width: 100%;
+}
 
-    .back-link {
-      display: block;
-      text-align: center;
-      color: var(--quantum-accent);
-      text-decoration: none;
-      margin-top: 15px;
-      padding: 8px;
-    }
+.back-link {
+  display: block;
+  text-align: center;
+  color: var(--quantum-accent);
+  text-decoration: none;
+  margin-top: 15px;
+  padding: 8px;
+}
+
+.quantum-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background-color: var(--quantum-accent);
+  border-radius: 50%;
+  animation: float 20s infinite linear;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  h1 {
+    font-size: 2em;
+  }
+}
