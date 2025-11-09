@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>New Resume</title></head>
+<head>
+  <title>New Resume</title>
+  <!-- Use absolute href as a fallback plus Thymeleaf th:href for context-aware resolution -->
+  <link rel="stylesheet" href="/css/user-info.css" th:href="@{/css/user-info.css}" />
+</head>
 <body>
+<div class="container">
 <h1>Create a New Resume</h1>
 <form th:action="@{/resume/save}" th:object="${resumeDto}" method="post">
 
@@ -14,7 +19,7 @@
   </select>
 
   <!-- Education -->
-  <div>
+  <div class="form-section">
     <h4>Education</h4>
     <label>School Name</label>
     <input type="text" th:field="*{newEducations[0].schoolName}" />
@@ -39,7 +44,7 @@
   </div>
 
   <!-- Job -->
-  <div>
+  <div class="form-section">
     <h4>Job</h4>
     <label>Company Name</label>
     <input type="text" th:field="*{newJobs[0].companyName}" />
@@ -66,7 +71,7 @@
     <input type="text" th:field="*{newJobs[0].location}" />
   </div>
 
-  <div>
+  <div class="form-section">
     <h5>Job Responsibility</h5>
 
     <label>Description</label>
@@ -74,7 +79,7 @@
   </div>
 
 
-  <div>
+  <div class="form-section">
     <h4>Award</h4>
 
     <label>Award Type</label>
@@ -87,7 +92,7 @@
     <input type="date" th:field="*{newAwards[0].dateReceived}" />
   </div>
 
-  <div>
+  <div class="form-section">
     <h4>Certification</h4>
 
     <label>Description</label>
@@ -100,14 +105,14 @@
     <input type="date" th:field="*{newCertifications[0].dateExpired}" />
   </div>
 
-  <div>
+  <div class="form-section">
     <h4>Hard Skill</h4>
 
     <label>Description</label>
     <input type="text" th:field="*{newHardSkills[0].description}" maxlength="150" required />
   </div>
 
-  <div>
+  <div class="form-section">
     <h4>Soft Skill</h4>
 
     <label>Description</label>
@@ -140,9 +145,10 @@
     <input type="text" th:field="*{newTechProficiencies[0].description}" maxlength="150" />
   </div>
 
-  <button type="submit">Save Resume</button>
+  <button type="submit" class="submit-btn">Save Resume</button>
 </form>
 
-<p><a th:href="@{/home}">Back</a></p>
+<p><a th:href="@{/home}" class="back-link">Back</a></p>
+</div>
 </body>
 </html>
