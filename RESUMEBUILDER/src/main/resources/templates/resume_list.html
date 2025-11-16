@@ -1,18 +1,57 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>My Resumes</title></head>
+<head>
+  <meta charset="UTF-8" />
+  <title>My Resumes</title>
+  <link rel="stylesheet" href="/css/register.css" th:href="@{/css/register.css}" />
+</head>
 <body>
-<h1>My Resumes</h1>
-<table>
-  <tr><th>ID</th><th>Title</th><th>Type</th><th>Created</th></tr>
+<div class="container">
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon"><i class="fas fa-atom"></i></div>
+    <div class="logo-text">QUANTUM RESUME LIST</div>
+  </div>
+  <div class="tagline">Manage and Export Your Generated Resumes</div>
+</div>
+
+<div class="registration-container" style="flex-direction:column;">
+<div class="form-side" style="width:100%;">
+<h1 class="form-title" style="margin-bottom:20px;">My Resumes</h1>
+<table style="width:100%; border-collapse:collapse;">
+  <tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Type</th>
+    <th>Created</th>
+    <th>Export</th>
+  </tr>
   <tr th:each="r : ${resumes}">
     <td th:text="${r.id}"></td>
     <td th:text="${r.title}"></td>
     <td th:text="${r.applicationType}"></td>
     <td th:text="${r.createdAt}"></td>
+    <td>
+      <!-- Full resume export -->
+      <a th:href="@{'/export/resume/' + ${r.id}}">PDF</a>
+      |
+      <!-- Per-section exports -->
+      <span>Sections:</span>
+      <a th:href="@{'/export/resume/' + ${r.id} + '/education'}">Education</a>
+      <a th:href="@{'/export/resume/' + ${r.id} + '/jobs'}">Jobs</a>
+      <a th:href="@{'/export/resume/' + ${r.id} + '/skills'}">Skills</a>
+      <a th:href="@{'/export/resume/' + ${r.id} + '/projects'}">Projects</a>
+      <a th:href="@{'/export/resume/' + ${r.id} + '/certifications'}">Certifications</a>
+      <a th:href="@{'/export/resume/' + ${r.id} + '/awards'}">Awards</a>
+      <a th:href="@{'/export/resume/' + ${r.id} + '/tech'}">Tech</a>
+    </td>
   </tr>
 </table>
-<p><a th:href="@{/resume/new}">+ New Resume</a></p>
-<p><a th:href="@{/home}">Back</a></p>
+
+<p class="login-link" style="margin-top:25px;"><a th:href="@{/resume/new}">+ New Resume</a></p>
+<p class="login-link"><a th:href="@{/home}">Back</a></p>
+</div>
+</div>
+</div>
 </body>
 </html>
