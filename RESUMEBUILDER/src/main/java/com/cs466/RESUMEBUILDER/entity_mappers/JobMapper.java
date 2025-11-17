@@ -29,4 +29,29 @@ public class JobMapper {
 
         return job;
     }
+
+    public static JobDto toDto(Job job) {
+        if (job == null) return null;
+
+        JobDto dto = new JobDto();
+        dto.setCompanyName(job.getCompanyName());
+        dto.setJobTitle(job.getJobTitle());
+        dto.setStartDate(job.getStartDate());
+        dto.setEndDate(job.getEndDate());
+        dto.setJobDescription(job.getJobDescription());
+        dto.setRemote(job.getRemote());
+        dto.setIndustry(job.getIndustry());
+        dto.setLocation(job.getLocation());
+
+        // Map responsibilities
+        if (job.getResponsibilities() != null) {
+            dto.setResponsibilities(
+                    job.getResponsibilities().stream()
+                            .map(JobResponsibilityMapper::toDto)
+                            .collect(Collectors.toList())
+            );
+        }
+
+        return dto;
+    }
 }

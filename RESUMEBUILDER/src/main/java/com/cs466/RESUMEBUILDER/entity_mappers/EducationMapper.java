@@ -17,4 +17,22 @@ public class EducationMapper {
         education.setEndDate(dto.getEndDate());
         return education;
     }
+
+    public static EducationDto toDto(Education education) {
+        if (education == null) {
+            return null;
+        }
+
+        EducationDto dto = new EducationDto();
+        dto.setSchoolName(education.getSchoolName());
+        dto.setFormOfEducation(education.getFormOfEducation());
+        dto.setDegree(education.getDegree());
+        dto.setFieldOfStudy(education.getFieldOfStudy());
+        dto.setLocation(education.getLocation());
+        dto.setStartDate(education.getStartDate());
+        dto.setEndDate(education.getEndDate());
+        return dto;
+    }
+
+
 }

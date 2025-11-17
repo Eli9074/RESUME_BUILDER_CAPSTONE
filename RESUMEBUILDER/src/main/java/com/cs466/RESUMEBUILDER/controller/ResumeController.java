@@ -1,9 +1,12 @@
 package com.cs466.RESUMEBUILDER.controller;
 
 import com.cs466.RESUMEBUILDER.data_transfer_objects.*;
+import com.cs466.RESUMEBUILDER.db_tables.AppUser;
 import com.cs466.RESUMEBUILDER.db_tables.ApplicationType;
 import com.cs466.RESUMEBUILDER.db_tables.Resume;
+import com.cs466.RESUMEBUILDER.repositories.AppUserRepository;
 import com.cs466.RESUMEBUILDER.service.ResumeService;
+import com.cs466.RESUMEBUILDER.service.UserInfoService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,13 +24,19 @@ import java.util.List;
 public class ResumeController {
 
   private final ResumeService resumeService;
+  private final UserInfoService userInfoService;
+  private final AppUserRepository appUserRepository;
 
-  public ResumeController(ResumeService resumeService) {
+  public ResumeController(ResumeService resumeService,
+                          UserInfoService userInfoService,
+                          AppUserRepository appUserRepository) {
     this.resumeService = resumeService;
+    this.userInfoService = userInfoService;
+    this.appUserRepository = appUserRepository;
   }
 
   @GetMapping("/new")
-  public String newResume(Model model) {
+  public String newResume(Model model, Principal principal) {
     ResumeDto resumeDto = new ResumeDto();
     JobDto job = new JobDto();
     job.getResponsibilities().add(new JobResponsibilityDto());
@@ -40,6 +49,15 @@ public class ResumeController {
     resumeDto.getNewTechProficiencies().add(new TechProficiencyDto());
     resumeDto.getNewCertifications().add(new CertificationDto());
     resumeDto.getNewProjects().add(new ProjectDto());
+
+    // ✅ Load defaults from logged-in user if available
+    if (principal != null) {
+      appUserRepository.findUserByUsername(principal.getName())
+              .ifPresent(user -> {
+                ResumeDto defaults = resumeService.createResumeFromUserDefaults(user);
+                mergeResumeDtos(resumeDto, defaults);
+              });
+    }
 
     model.addAttribute("resumeDto", resumeDto);
     model.addAttribute("types", ApplicationType.values());
@@ -67,4 +85,16 @@ public class ResumeController {
     model.addAttribute("resumes", list);
     return "resume_list";
   }
+
+  private void mergeResumeDtos(ResumeDto target, ResumeDto defaults) {
+    target.setNewEducations(defaults.getNewEducations());
+    target.setNewJobs(defaults.getNewJobs());
+    target.setNewAwards(defaults.getNewAwards());
+    target.setNewSoftSkills(defaults.getNewSoftSkills());
+    target.setNewHardSkills(defaults.getNewHardSkills());
+    target.setNewTechProficiencies(defaults.getNewTechProficiencies());
+    target.setNewCertifications(defaults.getNewCertifications());
+    target.setNewProjects(defaults.getNewProjects());
+  }
+
 }

@@ -13,4 +13,12 @@ public class JobResponsibilityMapper {
         responsibility.setDescription(dto.getDescription());
         return responsibility;
     }
+
+    public static JobResponsibilityDto toDto(JobResponsibility responsibility) {
+        if (responsibility == null) return null;
+
+        JobResponsibilityDto dto = new JobResponsibilityDto();
+        dto.setDescription(responsibility.getDescription());
+        return dto;
+    }
 }

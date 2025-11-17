@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head><title>New Resume</title></head>
+<head>
+  <title>New Resume</title>
+  <link rel="stylesheet" th:href="@{/css/new-resume.css}" />
+</head>
 <body>
+
 <h1>Create a New Resume</h1>
+
 <form th:action="@{/resume/save}" th:object="${resumeDto}" method="post">
 
-  <label>Resume Title</label>
-  <input type="text" th:field="*{title}" />
+  <div class="form-section">
+    <label>Resume Title</label>
+    <input type="text" th:field="*{title}" />
 
-  <label>Application Type</label>
-  <select th:field="*{applicationType}">
-    <option th:each="type : ${types}" th:value="${type}" th:text="${type}"></option>
-  </select>
+    <label>Application Type</label>
+    <select th:field="*{applicationType}">
+      <option th:each="type : ${types}" th:value="${type}" th:text="${type}"></option>
+    </select>
+  </div>
 
-  <!-- Education -->
-  <div>
+  <div class="form-section">
     <h4>Education</h4>
     <label>School Name</label>
     <input type="text" th:field="*{newEducations[0].schoolName}" />
@@ -38,8 +44,7 @@
     <input type="date" th:field="*{newEducations[0].endDate}" />
   </div>
 
-  <!-- Job -->
-  <div>
+  <div class="form-section">
     <h4>Job</h4>
     <label>Company Name</label>
     <input type="text" th:field="*{newJobs[0].companyName}" />
@@ -56,27 +61,24 @@
     <label>Job Description</label>
     <input type="text" th:field="*{newJobs[0].jobDescription}" />
 
-    <label>Remote</label>
-    <input type="checkbox" th:field="*{newJobs[0].remote}" />
+    <div class="checkbox-group">
+      <input type="checkbox" th:field="*{newJobs[0].remote}" />
+      <label>Remote</label>
+    </div>
 
     <label>Industry</label>
     <input type="text" th:field="*{newJobs[0].industry}" />
 
     <label>Location</label>
     <input type="text" th:field="*{newJobs[0].location}" />
-  </div>
 
-  <div>
     <h5>Job Responsibility</h5>
-
     <label>Description</label>
     <input type="text" th:field="*{newJobs[0].responsibilities[0].description}" maxlength="150" required />
   </div>
 
-
-  <div>
+  <div class="form-section">
     <h4>Award</h4>
-
     <label>Award Type</label>
     <input type="text" th:field="*{newAwards[0].awardType}" maxlength="150" />
 
@@ -87,9 +89,8 @@
     <input type="date" th:field="*{newAwards[0].dateReceived}" />
   </div>
 
-  <div>
+  <div class="form-section">
     <h4>Certification</h4>
-
     <label>Description</label>
     <input type="text" th:field="*{newCertifications[0].description}" maxlength="150" />
 
@@ -100,23 +101,20 @@
     <input type="date" th:field="*{newCertifications[0].dateExpired}" />
   </div>
 
-  <div>
+  <div class="form-section">
     <h4>Hard Skill</h4>
-
     <label>Description</label>
     <input type="text" th:field="*{newHardSkills[0].description}" maxlength="150" required />
   </div>
 
-  <div>
+  <div class="form-section">
     <h4>Soft Skill</h4>
-
     <label>Description</label>
     <input type="text" th:field="*{newSoftSkills[0].description}" maxlength="150" required />
   </div>
 
-  <div>
+  <div class="form-section">
     <h4>Project</h4>
-
     <label>Project Name</label>
     <input type="text" th:field="*{newProjects[0].projectName}" maxlength="150" required />
 
@@ -130,9 +128,8 @@
     <input type="text" th:field="*{newProjects[0].projectLink}" maxlength="150" />
   </div>
 
-  <div>
+  <div class="form-section">
     <h4>Tech Proficiency</h4>
-
     <label>Language</label>
     <input type="text" th:field="*{newTechProficiencies[0].language}" maxlength="150" required />
 
@@ -143,6 +140,14 @@
   <button type="submit">Save Resume</button>
 </form>
 
-<p><a th:href="@{/home}">Back</a></p>
+<p><a th:href="@{/home}" class="back-link">Back</a></p>
+
+<!-- Optional particle effects -->
+<div class="quantum-particles">
+  <div class="particle" style="top:10%; left:20%;"></div>
+  <div class="particle" style="top:50%; left:80%;"></div>
+  <div class="particle" style="top:30%; left:60%;"></div>
+</div>
+
 </body>
 </html>

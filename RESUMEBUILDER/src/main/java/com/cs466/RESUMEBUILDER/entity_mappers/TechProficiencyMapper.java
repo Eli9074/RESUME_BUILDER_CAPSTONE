@@ -12,4 +12,13 @@ public class TechProficiencyMapper {
         tp.setDescription(dto.getDescription());
         return tp;
     }
+
+    public static TechProficiencyDto toDto(TechProficiency tp) {
+        if (tp == null) return null;
+
+        TechProficiencyDto dto = new TechProficiencyDto();
+        dto.setLanguage(tp.getLanguage());
+        dto.setDescription(tp.getDescription());
+        return dto;
+    }
 }

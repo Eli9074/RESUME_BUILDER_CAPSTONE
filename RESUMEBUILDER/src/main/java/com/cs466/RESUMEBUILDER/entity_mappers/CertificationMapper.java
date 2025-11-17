@@ -13,4 +13,16 @@ public class CertificationMapper {
         cert.setDateExpired(dto.getDateExpired());
         return cert;
     }
+
+    public static CertificationDto toDto(Certification cert) {
+        if (cert == null) {
+            return null;
+        }
+
+        CertificationDto dto = new CertificationDto();
+        dto.setDescription(cert.getDescription());
+        dto.setDateReceived(cert.getDateReceived());
+        dto.setDateExpired(cert.getDateExpired());
+        return dto;
+    }
 }

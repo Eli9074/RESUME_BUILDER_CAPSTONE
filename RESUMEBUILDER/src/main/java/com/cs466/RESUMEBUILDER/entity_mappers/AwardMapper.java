@@ -13,4 +13,16 @@ public class AwardMapper {
         award.setDateReceived(dto.getDateReceived());
         return award;
     }
+
+    public static AwardDto toDto(Award award) {
+        if (award == null) {
+            return null;
+        }
+
+        AwardDto dto = new AwardDto();
+        dto.setAwardType(award.getAwardType());
+        dto.setAwardDescription(award.getAwardDescription());
+        dto.setDateReceived(award.getDateReceived());
+        return dto;
+    }
 }

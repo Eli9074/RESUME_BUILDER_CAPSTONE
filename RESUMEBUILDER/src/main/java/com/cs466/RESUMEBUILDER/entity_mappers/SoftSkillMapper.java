@@ -11,4 +11,12 @@ public class SoftSkillMapper {
         skill.setDescription(dto.getDescription());
         return skill;
     }
+
+    public static SoftSkillDto toDto(SoftSkill skill) {
+        if (skill == null) return null;
+
+        SoftSkillDto dto = new SoftSkillDto();
+        dto.setDescription(skill.getDescription());
+        return dto;
+    }
 }

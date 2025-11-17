@@ -14,4 +14,15 @@ public class ProjectMapper {
         p.setProjectLink(dto.getProjectLink());
         return p;
     }
+
+    public static ProjectDto toDto(Project project) {
+        if (project == null) return null;
+
+        ProjectDto dto = new ProjectDto();
+        dto.setProjectName(project.getProjectName());
+        dto.setDescription(project.getDescription());
+        dto.setContribution(project.getContribution());
+        dto.setProjectLink(project.getProjectLink());
+        return dto;
+    }
 }

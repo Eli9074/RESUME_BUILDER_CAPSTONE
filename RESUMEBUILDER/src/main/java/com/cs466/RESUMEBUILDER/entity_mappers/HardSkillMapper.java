@@ -11,4 +11,14 @@ public class HardSkillMapper {
         skill.setDescription(dto.getDescription());
         return skill;
     }
+
+    public static HardSkillDto toDto(HardSkill skill) {
+        if (skill == null) {
+            return null;
+        }
+
+        HardSkillDto dto = new HardSkillDto();
+        dto.setDescription(skill.getDescription());
+        return dto;
+    }
 }
