@@ -1,0 +1,228 @@
+:root {
+      --quantum-primary: #0f0f23;
+      --quantum-secondary: #1a1a2e;
+      --quantum-accent: #00ffff;
+      --quantum-accent-glow: rgba(0, 255, 255, 0.5);
+      --quantum-purple: #9d4edd;
+      --quantum-text: #e0e0e0;
+      --quantum-border: rgba(0, 255, 255, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--quantum-primary);
+      color: var(--quantum-text);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .quantum-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background-color: var(--quantum-accent);
+      border-radius: 50%;
+      animation: float 20s infinite linear;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--quantum-secondary);
+      border-radius: 15px;
+      padding: 40px;
+      border: 1px solid var(--quantum-border);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    header { 
+      border-bottom: 2px solid var(--quantum-accent); 
+      padding-bottom: 20px; 
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    h1 { 
+      margin: 0; 
+      font-size: 36px;
+      color: var(--quantum-accent);
+      text-shadow: 0 0 10px var(--quantum-accent-glow);
+      margin-bottom: 10px;
+    }
+
+    .contact { 
+      color: #a0a0a0; 
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    section { 
+      margin-bottom: 25px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid var(--quantum-accent);
+      transition: all 0.3s ease;
+    }
+
+    section:hover {
+      border-left-color: var(--quantum-purple);
+      box-shadow: 0 5px 20px rgba(0, 255, 255, 0.1);
+    }
+
+    .section-title { 
+      font-weight: bold; 
+      margin-bottom: 12px;
+      color: whitesmoke;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: var(--quantum-purple);
+    }
+
+    .job { 
+      margin-bottom: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+    }
+
+    .job .title { 
+      font-weight: 600;
+      color: var(--quantum-text);
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .job .meta {
+      color: #b967ff;
+      font-style: italic;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .job ul {
+      margin-left: 20px;
+    }
+
+    .job li {
+      margin-bottom: 8px;
+      color: #e0e0e0;
+    }
+
+    .skills { 
+      display: flex; 
+      gap: 10px; 
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .skill { 
+      background: linear-gradient(135deg, var(--quantum-accent), var(--quantum-purple));
+      color: var(--quantum-primary);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .skill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px var(--quantum-accent-glow);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      justify-content: center;
+    }
+
+    #buildPdf {
+      background: linear-gradient(135deg, var(--quantum-accent), var(--quantum-purple));
+      color: var(--quantum-primary);
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #buildPdf:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px var(--quantum-accent-glow);
+    }
+
+    .back-link {
+      background: transparent;
+      color: var(--quantum-accent);
+      padding: 12px 25px;
+      border: 1px solid var(--quantum-border);
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .back-link:hover {
+      background: var(--quantum-accent);
+      color: var(--quantum-primary);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 25px;
+        margin: 10px;
+      }
+      
+      h1 {
+        font-size: 28px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      #buildPdf, .back-link {
+        width: 100%;
+        text-align: center;
+      }
+    }

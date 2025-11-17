@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.Collections;
+import java.util.List;
+
 @Controller
 public class ResumeController {
 
@@ -42,5 +45,18 @@ public class ResumeController {
             e.printStackTrace();
             return ResponseEntity.internalServerError().build();
         }
+    }
+      @GetMapping("/resume/new")
+    public String newResume(Model model) {
+        model.addAttribute("resume", new Resume());
+        return "resumeForm"; 
+    }
+
+
+    @GetMapping("/resume/list")
+    public String listResumes(Model model) {
+        List<Resume> resumes = Collections.emptyList(); 
+        model.addAttribute("resumes", resumes);
+        return "resumeList";   
     }
 }

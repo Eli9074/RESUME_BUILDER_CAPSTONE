@@ -147,120 +147,104 @@
         </footer>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script>
-        // Initialize particles.js background
-        document.addEventListener('DOMContentLoaded', function() {
-            particlesJS("particles-js", {
-                particles: {
-                    number: { value: 80, density: { enable: true, value_area: 800 } },
-                    color: { value: "#00e5ff" },
-                    shape: { type: "circle" },
-                    opacity: { value: 0.5, random: true },
-                    size: { value: 3, random: true },
-                    line_linked: {
-                        enable: true,
-                        distance: 150,
-                        color: "#00e5ff",
-                        opacity: 0.2,
-                        width: 1
-                    },
-                    move: {
-                        enable: true,
-                        speed: 2,
-                        direction: "none",
-                        random: true,
-                        straight: false,
-                        out_mode: "out",
-                        bounce: false
-                    }
-                },
-                interactivity: {
-                    detect_on: "canvas",
-                    events: {
-                        onhover: { enable: true, mode: "repulse" },
-                        onclick: { enable: true, mode: "push" },
-                        resize: true
-                    }
-                },
-                retina_detect: true
-            });
-            
-            // Update username if provided in URL
-            const urlParams = new URLSearchParams(window.location.search);
-            const username = urlParams.get('username');
-            
-            if (username) {
-                document.getElementById('username').textContent = username;
-                document.getElementById('welcomeUsername').textContent = username.split(' ')[0];
-            }
-            
-            // Add active state to navigation items
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    navLinks.forEach(item => item.classList.remove('active'));
-                    this.classList.add('active');
-                });
-            });
-            
-            // Creation of quantum visualization
-            createQuantumVisualization();
-        });
-        
-       
-        function createQuantumVisualization() {
-            const canvas = document.getElementById('quantumCanvas');
-            const nodeCount = 8;
-            const nodes = [];
-            
-            // Create nodes
-            for (let i = 0; i < nodeCount; i++) {
-                const node = document.createElement('div');
-                node.classList.add('quantum-node');
-                
-                // Position nodes in a circular pattern
-                const angle = (i / nodeCount) * 2 * Math.PI;
-                const radius = 70;
-                const centerX = canvas.offsetWidth / 2;
-                const centerY = canvas.offsetHeight / 2;
-                
-                const x = centerX + radius * Math.cos(angle) - 6;
-                const y = centerY + radius * Math.sin(angle) - 6;
-                
-                node.style.left = `${x}px`;
-                node.style.top = `${y}px`;
-                node.style.animationDelay = `${i * 0.2}s`;
-                
-                canvas.appendChild(node);
-                nodes.push({x, y, element: node});
-            }
-            
-            // Create connections between nodes
-            for (let i = 0; i < nodes.length; i++) {
-                for (let j = i + 1; j < nodes.length; j++) {
-                    // Randomly connect nodes 
-                    if (Math.random() > 0.5) {
-                        const connection = document.createElement('div');
-                        connection.classList.add('quantum-connection');
-                        
-                        const dx = nodes[j].x - nodes[i].x;
-                        const dy = nodes[j].y - nodes[i].y;
-                        const length = Math.sqrt(dx * dx + dy * dy);
-                        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-                        
-                        connection.style.width = `${length}px`;
-                        connection.style.left = `${nodes[i].x}px`;
-                        connection.style.top = `${nodes[i].y + 6}px`;
-                        connection.style.transform = `rotate(${angle}deg)`;
-                        connection.style.opacity = `${0.2 + Math.random() * 0.3}`;
-                        
-                        canvas.appendChild(connection);
-                    }
-                }
-            }
+<div id="quantumCanvas" class="quantum-canvas"></div>
+
+    
+ <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80, density: { enable: true, value_area: 800 } },
+        color: { value: "#00e5ff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5, random: true },
+        size: { value: 3, random: true },
+        line_linked: { enable: true, distance: 150, color: "#00e5ff", opacity: 0.2, width: 1 },
+        move: { enable: true, speed: 2, random: true, out_mode: "out" }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" }, resize: true }
+      },
+      retina_detect: true
+    });
+
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const username = urlParams.get('username');
+    if (username) {
+      const u1 = document.getElementById('username');
+      const u2 = document.getElementById('welcomeUsername');
+      if (u1) u1.textContent = username;
+      if (u2) u2.textContent = username.split(' ')[0];
+    }
+
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function (e) {
+        navLinks.forEach(item => item.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+
+    createQuantumVisualization();
+  });
+
+  function createQuantumVisualization() {
+    const canvas = document.getElementById('quantumCanvas');
+    if (!canvas) return;
+
+    const nodeCount = 8;
+    const nodes = [];
+
+
+    for (let i = 0; i < nodeCount; i++) {
+      const node = document.createElement('div');
+      node.classList.add('quantum-node');
+
+      const angle = (i / nodeCount) * 2 * Math.PI;
+      const radius = 70;
+      const rect = canvas.getBoundingClientRect();
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const x = centerX + radius * Math.cos(angle) - 6;
+      const y = centerY + radius * Math.sin(angle) - 6;
+
+      node.style.left = `${x}px`;
+      node.style.top  = `${y}px`;
+      node.style.animationDelay = `${i * 0.2}s`;
+
+      canvas.appendChild(node);
+      nodes.push({ x, y, element: node });
+    }
+
+
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        if (Math.random() > 0.5) {
+          const connection = document.createElement('div');
+          connection.classList.add('quantum-connection');
+
+          const dx = nodes[j].x - nodes[i].x;
+          const dy = nodes[j].y - nodes[i].y;
+          const length = Math.sqrt(dx * dx + dy * dy);
+          const angle  = Math.atan2(dy, dx) * 180 / Math.PI;
+
+          connection.style.width     = `${length}px`;
+          connection.style.left      = `${nodes[i].x}px`;
+          connection.style.top       = `${nodes[i].y + 6}px`;
+          connection.style.transform = `rotate(${angle}deg)`;
+          connection.style.opacity   = `${0.2 + Math.random() * 0.3}`;
+
+          canvas.appendChild(connection);
         }
-    </script>
-</body>
-</html>
+      }
+    }
+  }
+</script>
+
