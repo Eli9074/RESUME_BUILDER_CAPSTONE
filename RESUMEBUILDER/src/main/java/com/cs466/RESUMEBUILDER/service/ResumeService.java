@@ -66,13 +66,13 @@ public class ResumeService {
 
     // Example: mapping each list of DTOs to entities
     dto.getNewEducations().forEach(eDto -> resume.addEducation(this.replaceEducationIfExisting(eDto, user)));
-    dto.getNewAwards().forEach(aDto -> resume.addAward(AwardMapper.toEntity(aDto, user)));
-    dto.getNewHardSkills().forEach(hDto -> resume.addHardSkill(HardSkillMapper.toEntity(hDto, user)));
-    dto.getNewSoftSkills().forEach(sDto -> resume.addSoftSkill(SoftSkillMapper.toEntity(sDto, user)));
-    dto.getNewTechProficiencies().forEach(tDto -> resume.addTechProficiency(TechProficiencyMapper.toEntity(tDto, user)));
-    dto.getNewCertifications().forEach(cDto -> resume.addCertification(CertificationMapper.toEntity(cDto, user)));
-    dto.getNewProjects().forEach(pDto -> resume.addProject(ProjectMapper.toEntity(pDto, user)));
-    dto.getNewJobs().forEach(jobDto -> resume.addJob(JobMapper.toEntity(jobDto, user)));
+    dto.getNewAwards().forEach(aDto -> resume.addAward(this.replaceAwardIfExisting(aDto, user)));
+    dto.getNewHardSkills().forEach(hDto -> resume.addHardSkill(this.replaceHardSkillIfExisting(hDto, user)));
+    dto.getNewSoftSkills().forEach(sDto -> resume.addSoftSkill(this.replaceSoftSkillIfExisting(sDto, user)));
+    dto.getNewTechProficiencies().forEach(tDto -> resume.addTechProficiency(this.replaceTechProficiencyIfExisting(tDto, user)));
+    dto.getNewCertifications().forEach(cDto -> resume.addCertification(this.replaceCertificationIfExisting(cDto, user)));
+    dto.getNewProjects().forEach(pDto -> resume.addProject(this.replaceProjectIfExisting(pDto, user)));
+    dto.getNewJobs().forEach(jobDto -> resume.addJob(this.replaceJobIfExisting(jobDto, user)));
 
     resumeRepository.save(resume);
   }
@@ -165,16 +165,69 @@ public class ResumeService {
     return dto;
   }
 
-  //Replace all of these but putting these methods in the separate services
-  public Education replaceEducationIfExisting(EducationDto eDto, AppUser user){
-    Education educationProbe = EducationMapper.toEntity(eDto, user);
-    educationProbe.setId(null);
-
-    Example<Education> example = Example.of(educationProbe); // match on all other fields
-    //This is creating a fake entity from the dto, checking if there are any matching entities and if there are it uses that one.
-    System.out.println("is this getting hit?");
-    return educationRepository.findOne(example)
-              .orElse(educationProbe);
+  // ----- replaceIfExisting methods -----
+  public Education replaceEducationIfExisting(EducationDto dto, AppUser user) {
+    Education probe = EducationMapper.toEntity(dto, user);
+    probe.setId(null);
+    System.out.println("REPLACED");
+    return educationRepository.findOne(Example.of(probe)).orElse(probe);
   }
+
+  public Award replaceAwardIfExisting(AwardDto dto, AppUser user) {
+    Award probe = AwardMapper.toEntity(dto, user);
+    probe.setId(null);
+    System.out.println("REPLACED");
+
+    return awardRepository.findOne(Example.of(probe)).orElse(probe);
+  }
+
+  public HardSkill replaceHardSkillIfExisting(HardSkillDto dto, AppUser user) {
+    HardSkill probe = HardSkillMapper.toEntity(dto, user);
+    probe.setId(null);
+    System.out.println("REPLACED");
+
+    return hardSkillRepository.findOne(Example.of(probe)).orElse(probe);
+  }
+
+  public SoftSkill replaceSoftSkillIfExisting(SoftSkillDto dto, AppUser user) {
+    SoftSkill probe = SoftSkillMapper.toEntity(dto, user);
+    probe.setId(null);
+    System.out.println("REPLACED");
+
+    return softSkillRepository.findOne(Example.of(probe)).orElse(probe);
+  }
+
+  public TechProficiency replaceTechProficiencyIfExisting(TechProficiencyDto dto, AppUser user) {
+    TechProficiency probe = TechProficiencyMapper.toEntity(dto, user);
+    probe.setId(null);
+    System.out.println("REPLACED");
+
+    return techProficiencyRepository.findOne(Example.of(probe)).orElse(probe);
+  }
+
+  public Certification replaceCertificationIfExisting(CertificationDto dto, AppUser user) {
+    Certification probe = CertificationMapper.toEntity(dto, user);
+    probe.setId(null);
+    System.out.println("REPLACED");
+
+    return certificationRepository.findOne(Example.of(probe)).orElse(probe);
+  }
+
+  public Project replaceProjectIfExisting(ProjectDto dto, AppUser user) {
+    Project probe = ProjectMapper.toEntity(dto, user);
+    probe.setId(null);
+    System.out.println("REPLACED");
+
+    return projectRepository.findOne(Example.of(probe)).orElse(probe);
+  }
+
+  public Job replaceJobIfExisting(JobDto dto, AppUser user) {
+    Job probe = JobMapper.toEntity(dto, user);
+    probe.setId(null);
+    System.out.println("REPLACED");
+
+    return jobRepository.findOne(Example.of(probe)).orElse(probe);
+  }
+
 
 }

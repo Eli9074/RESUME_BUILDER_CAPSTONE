@@ -20,121 +20,153 @@
     </select>
   </div>
 
-  <div class="form-section">
-    <h4>Education</h4>
-    <label>School Name</label>
-    <input type="text" th:field="*{newEducations[0].schoolName}" />
+  <!-- Education Section -->
+  <div id="education-section">
+    <div class="form-section education-item">
+      <h4>Education</h4>
+      <label>School Name</label>
+      <input type="text" th:field="*{newEducations[0].schoolName}" />
 
-    <label>Form of Education</label>
-    <input type="text" th:field="*{newEducations[0].formOfEducation}" />
+      <label>Form of Education</label>
+      <input type="text" th:field="*{newEducations[0].formOfEducation}" />
 
-    <label>Degree</label>
-    <input type="text" th:field="*{newEducations[0].degree}" />
+      <label>Degree</label>
+      <input type="text" th:field="*{newEducations[0].degree}" />
 
-    <label>Field of Study</label>
-    <input type="text" th:field="*{newEducations[0].fieldOfStudy}" />
+      <label>Field of Study</label>
+      <input type="text" th:field="*{newEducations[0].fieldOfStudy}" />
 
-    <label>Location</label>
-    <input type="text" th:field="*{newEducations[0].location}" />
+      <label>Location</label>
+      <input type="text" th:field="*{newEducations[0].location}" />
 
-    <label>Start Date</label>
-    <input type="date" th:field="*{newEducations[0].startDate}" />
+      <label>Start Date</label>
+      <input type="date" th:field="*{newEducations[0].startDate}" />
 
-    <label>End Date</label>
-    <input type="date" th:field="*{newEducations[0].endDate}" />
-  </div>
-
-  <div class="form-section">
-    <h4>Job</h4>
-    <label>Company Name</label>
-    <input type="text" th:field="*{newJobs[0].companyName}" />
-
-    <label>Job Title</label>
-    <input type="text" th:field="*{newJobs[0].jobTitle}" />
-
-    <label>Start Date</label>
-    <input type="date" th:field="*{newJobs[0].startDate}" />
-
-    <label>End Date</label>
-    <input type="date" th:field="*{newJobs[0].endDate}" />
-
-    <label>Job Description</label>
-    <input type="text" th:field="*{newJobs[0].jobDescription}" />
-
-    <div class="checkbox-group">
-      <input type="checkbox" th:field="*{newJobs[0].remote}" />
-      <label>Remote</label>
+      <label>End Date</label>
+      <input type="date" th:field="*{newEducations[0].endDate}" />
     </div>
-
-    <label>Industry</label>
-    <input type="text" th:field="*{newJobs[0].industry}" />
-
-    <label>Location</label>
-    <input type="text" th:field="*{newJobs[0].location}" />
-
-    <h5>Job Responsibility</h5>
-    <label>Description</label>
-    <input type="text" th:field="*{newJobs[0].responsibilities[0].description}" maxlength="150" required />
+    <button type="button" class="add-section-btn" onclick="addEducation()">+ Add Education</button>
   </div>
 
-  <div class="form-section">
-    <h4>Award</h4>
-    <label>Award Type</label>
-    <input type="text" th:field="*{newAwards[0].awardType}" maxlength="150" />
+  <!-- Job Section -->
+  <div id="job-section">
+    <div class="form-section job-item">
+      <h4>Job</h4>
+      <label>Company Name</label>
+      <input type="text" th:field="*{newJobs[0].companyName}" />
 
-    <label>Award Description</label>
-    <input type="text" th:field="*{newAwards[0].awardDescription}" maxlength="150" />
+      <label>Job Title</label>
+      <input type="text" th:field="*{newJobs[0].jobTitle}" />
 
-    <label>Date Received</label>
-    <input type="date" th:field="*{newAwards[0].dateReceived}" />
+      <label>Start Date</label>
+      <input type="date" th:field="*{newJobs[0].startDate}" />
+
+      <label>End Date</label>
+      <input type="date" th:field="*{newJobs[0].endDate}" />
+
+      <label>Job Description</label>
+      <input type="text" th:field="*{newJobs[0].jobDescription}" />
+
+      <div class="checkbox-group">
+        <input type="checkbox" th:field="*{newJobs[0].remote}" />
+        <label>Remote</label>
+      </div>
+
+      <label>Industry</label>
+      <input type="text" th:field="*{newJobs[0].industry}" />
+
+      <label>Location</label>
+      <input type="text" th:field="*{newJobs[0].location}" />
+
+      <h5>Job Responsibility</h5>
+      <label>Description</label>
+      <input type="text" th:field="*{newJobs[0].responsibilities[0].description}" maxlength="150" required />
+    </div>
+    <button type="button" class="add-section-btn" onclick="addJob()">+ Add Job</button>
   </div>
 
-  <div class="form-section">
-    <h4>Certification</h4>
-    <label>Description</label>
-    <input type="text" th:field="*{newCertifications[0].description}" maxlength="150" />
+  <!-- Award Section -->
+  <div id="award-section">
+    <div class="form-section award-item">
+      <h4>Award</h4>
+      <label>Award Type</label>
+      <input type="text" th:field="*{newAwards[0].awardType}" maxlength="150" />
 
-    <label>Date Received</label>
-    <input type="date" th:field="*{newCertifications[0].dateReceived}" />
+      <label>Award Description</label>
+      <input type="text" th:field="*{newAwards[0].awardDescription}" maxlength="150" />
 
-    <label>Date Expired</label>
-    <input type="date" th:field="*{newCertifications[0].dateExpired}" />
+      <label>Date Received</label>
+      <input type="date" th:field="*{newAwards[0].dateReceived}" />
+    </div>
+    <button type="button" class="add-section-btn" onclick="addAward()">+ Add Award</button>
   </div>
 
-  <div class="form-section">
-    <h4>Hard Skill</h4>
-    <label>Description</label>
-    <input type="text" th:field="*{newHardSkills[0].description}" maxlength="150" required />
+  <!-- Certification Section -->
+  <div id="certification-section">
+    <div class="form-section certification-item">
+      <h4>Certification</h4>
+      <label>Description</label>
+      <input type="text" th:field="*{newCertifications[0].description}" maxlength="150" />
+
+      <label>Date Received</label>
+      <input type="date" th:field="*{newCertifications[0].dateReceived}" />
+
+      <label>Date Expired</label>
+      <input type="date" th:field="*{newCertifications[0].dateExpired}" />
+    </div>
+    <button type="button" class="add-section-btn" onclick="addCertification()">+ Add Certification</button>
   </div>
 
-  <div class="form-section">
-    <h4>Soft Skill</h4>
-    <label>Description</label>
-    <input type="text" th:field="*{newSoftSkills[0].description}" maxlength="150" required />
+  <!-- Hard Skill Section -->
+  <div id="hard-skill-section">
+    <div class="form-section hard-skill-item">
+      <h4>Hard Skill</h4>
+      <label>Description</label>
+      <input type="text" th:field="*{newHardSkills[0].description}" maxlength="150" required />
+    </div>
+    <button type="button" class="add-section-btn" onclick="addHardSkill()">+ Add Hard Skill</button>
   </div>
 
-  <div class="form-section">
-    <h4>Project</h4>
-    <label>Project Name</label>
-    <input type="text" th:field="*{newProjects[0].projectName}" maxlength="150" required />
-
-    <label>Description</label>
-    <input type="text" th:field="*{newProjects[0].description}" maxlength="150" />
-
-    <label>Contribution</label>
-    <input type="text" th:field="*{newProjects[0].contribution}" maxlength="150" />
-
-    <label>Project Link</label>
-    <input type="text" th:field="*{newProjects[0].projectLink}" maxlength="150" />
+  <!-- Soft Skill Section -->
+  <div id="soft-skill-section">
+    <div class="form-section soft-skill-item">
+      <h4>Soft Skill</h4>
+      <label>Description</label>
+      <input type="text" th:field="*{newSoftSkills[0].description}" maxlength="150" required />
+    </div>
+    <button type="button" class="add-section-btn" onclick="addSoftSkill()">+ Add Soft Skill</button>
   </div>
 
-  <div class="form-section">
-    <h4>Tech Proficiency</h4>
-    <label>Language</label>
-    <input type="text" th:field="*{newTechProficiencies[0].language}" maxlength="150" required />
+  <!-- Project Section -->
+  <div id="project-section">
+    <div class="form-section project-item">
+      <h4>Project</h4>
+      <label>Project Name</label>
+      <input type="text" th:field="*{newProjects[0].projectName}" maxlength="150" required />
 
-    <label>Description</label>
-    <input type="text" th:field="*{newTechProficiencies[0].description}" maxlength="150" />
+      <label>Description</label>
+      <input type="text" th:field="*{newProjects[0].description}" maxlength="150" />
+
+      <label>Contribution</label>
+      <input type="text" th:field="*{newProjects[0].contribution}" maxlength="150" />
+
+      <label>Project Link</label>
+      <input type="text" th:field="*{newProjects[0].projectLink}" maxlength="150" />
+    </div>
+    <button type="button" class="add-section-btn" onclick="addProject()">+ Add Project</button>
+  </div>
+
+  <!-- Tech Proficiency Section -->
+  <div id="tech-section">
+    <div class="form-section tech-item">
+      <h4>Tech Proficiency</h4>
+      <label>Language</label>
+      <input type="text" th:field="*{newTechProficiencies[0].language}" maxlength="150" required />
+
+      <label>Description</label>
+      <input type="text" th:field="*{newTechProficiencies[0].description}" maxlength="150" />
+    </div>
+    <button type="button" class="add-section-btn" onclick="addTechProficiency()">+ Add Tech Proficiency</button>
   </div>
 
   <button type="submit">Save Resume</button>
@@ -149,5 +181,6 @@
   <div class="particle" style="top:30%; left:60%;"></div>
 </div>
 
+<script th:src="@{/js/new_resume.js}"></script>
 </body>
 </html>

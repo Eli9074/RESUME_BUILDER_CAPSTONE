@@ -30,8 +30,17 @@ import java.time.OffsetDateTime;
         //This makes sure you a user cant put in the same education entry twice
         uniqueConstraints = {
                 @UniqueConstraint(
-                        name = "ux_edu_user_school_degree_start",
-                        columnNames = {"user_id", "school_name", "degree", "start_date"}
+                        name = "ux_education_full_unique",
+                        columnNames = {
+                                "user_id",
+                                "school_name",
+                                "form_of_education",
+                                "degree",
+                                "field_of_study",
+                                "location",
+                                "start_date",
+                                "end_date"
+                        }
                 )
         }
 )

@@ -24,20 +24,30 @@ public class UserInfoController {
     }
 
     @GetMapping("/new")
-    public String newUserInfo(Model model) {
-        UserInfoDto dto = new UserInfoDto();
+    public String newUserInfo(Model model, Principal principal) {
+        UserInfoDto dto;
 
-        JobDto job = new JobDto();
-        job.getResponsibilities().add(new JobResponsibilityDto());
+        try {
+            // Try to load existing user data
+            dto = userInfoService.loadExistingUserData(principal.getName());
+        } catch (RuntimeException e) {
+            // User not found or no existing data: fall back to blank DTO
+            dto = new UserInfoDto();
+        }
 
-        dto.getEducations().add(new EducationDto());
-        dto.getJobs().add(job);
-        dto.getAwards().add(new AwardDto());
-        dto.getSoftSkills().add(new SoftSkillDto());
-        dto.getHardSkills().add(new HardSkillDto());
-        dto.getTechProficiencies().add(new TechProficiencyDto());
-        dto.getCertifications().add(new CertificationDto());
-        dto.getProjects().add(new ProjectDto());
+        // Ensure at least one blank entry in each list for Thymeleaf
+        if (dto.getEducations().isEmpty()) dto.getEducations().add(new EducationDto());
+        if (dto.getJobs().isEmpty()) {
+            JobDto job = new JobDto();
+            job.getResponsibilities().add(new JobResponsibilityDto());
+            dto.getJobs().add(job);
+        }
+        if (dto.getAwards().isEmpty()) dto.getAwards().add(new AwardDto());
+        if (dto.getSoftSkills().isEmpty()) dto.getSoftSkills().add(new SoftSkillDto());
+        if (dto.getHardSkills().isEmpty()) dto.getHardSkills().add(new HardSkillDto());
+        if (dto.getTechProficiencies().isEmpty()) dto.getTechProficiencies().add(new TechProficiencyDto());
+        if (dto.getCertifications().isEmpty()) dto.getCertifications().add(new CertificationDto());
+        if (dto.getProjects().isEmpty()) dto.getProjects().add(new ProjectDto());
 
         model.addAttribute("userInfoDto", dto);
         return "user_info";

@@ -129,6 +129,24 @@ button[type="submit"]:hover {
     padding: 8px;
 }
 
+.add-section-btn {
+    background: linear-gradient(135deg, var(--quantum-accent), var(--quantum-purple));
+    color: var(--quantum-primary);
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0px 0 24px 0;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.add-section-btn:hover {
+    box-shadow: 0 0 12px var(--quantum-accent-glow);
+}
+
 .quantum-particles {
     position: fixed;
     top: 0;
