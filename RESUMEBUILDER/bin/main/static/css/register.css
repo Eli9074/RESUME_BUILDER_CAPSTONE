@@ -135,12 +135,7 @@
             text-shadow: 0 0 15px rgba(0, 229, 255, 0.7);
         }
 
-        .hologram-text {
-            font-size: 22px;
-            font-weight: 600;
-            color: #fff;
-        }
-
+    
         .features {
             width: 100%;
         }
@@ -152,11 +147,14 @@
             padding: 10px;
             border-radius: 8px;
             transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .feature:hover {
             background: rgba(255, 255, 255, 0.05);
             transform: translateX(5px);
+            border-color: rgba(0, 229, 255, 0.2);
         }
 
         .feature-icon {
@@ -164,10 +162,7 @@
             margin-right: 15px;
             color: #b967ff;
             width: 30px;
-        }
-
-        .feature-text {
-            font-size: 16px;
+            text-align: center;
         }
 
         .form-side {
@@ -355,3 +350,5 @@
                 font-size: 28px;
             }
         }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600&display=swap');
