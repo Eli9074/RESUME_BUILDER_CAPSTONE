@@ -4,7 +4,9 @@
   <title>New Resume</title>
  
   <link rel="stylesheet" th:href="@{/css/new-resume.css}" />
-  <link rel="stylesheet" href="../static/css/user-info.css">
+  <link rel="stylesheet" href="../static/css/new-resume.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -174,7 +176,11 @@
   <button type="submit">Save Resume</button>
 </form>
 
-<p><a th:href="@{/home}" class="back-link">Back</a></p>
+<div class="back-link-container">
+    <a th:href="@{/home}" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+</div>
 
 <!-- Optional particle effects -->
 <div class="quantum-particles">
