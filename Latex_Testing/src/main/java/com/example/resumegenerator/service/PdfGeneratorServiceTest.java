@@ -38,7 +38,13 @@ public class PdfGeneratorServiceTest {
         assertNotNull(pdf);
         assertTrue(pdf.length > 0);
     }
-
+   @Test
+   public void testPdfGenerationWithNullResume() {
+     assertThrows(Exception.class, () -> {
+        pdfService.generatePdf(null);
+       });
+   }
+ 
     @Test
     public void testLatexCompilationFailure() {
         Resume resume = new Resume();
