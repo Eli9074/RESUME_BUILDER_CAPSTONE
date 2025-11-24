@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <title>My Resumes</title>
-  <link rel="stylesheet" href="/css/register.css" th:href="@{/css/register.css}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/resume_list.css">
+     <link rel="stylesheet" th:href="@{~/css/resume_list.css}">
 </head>
 <body>
 <div class="container">
@@ -17,7 +19,7 @@
 
 <div class="registration-container" style="flex-direction:column;">
 <div class="form-side" style="width:100%;">
-<h1 class="form-title" style="margin-bottom:20px;">My Resumes</h1>
+<h1 class="form-title" style="margin-bottom:20px;"><i class="fas fa-file-alt"></i> My Resumes</h1>
 <table style="width:100%; border-collapse:collapse;">
   <tr>
     <th>ID</th>
@@ -26,33 +28,110 @@
     <th>Created</th>
     <th>Export</th>
   </tr>
-  <tr th:each="r : ${resumes}">
-    <td th:text="${r.id}"></td>
-    <td th:text="${r.title}"></td>
-    <td th:text="${r.applicationType}"></td>
-    <td th:text="${r.createdAt}"></td>
+  <tr>
+    <td>001</td>
+    <td>Senior Software Engineer</td>
+    <td>Professional</td>
+    <td>2023-05-15</td>
     <td>
       <!-- Full resume export -->
-      <a th:href="@{'/export/resume/' + ${r.id}}">PDF</a>
+      <a href="#">PDF</a>
       |
       <!-- Per-section exports -->
       <span>Sections:</span>
-      <a th:href="@{'/export/resume/' + ${r.id} + '/education'}">Education</a>
-      <a th:href="@{'/export/resume/' + ${r.id} + '/jobs'}">Jobs</a>
-      <a th:href="@{'/export/resume/' + ${r.id} + '/skills'}">Skills</a>
-      <a th:href="@{'/export/resume/' + ${r.id} + '/projects'}">Projects</a>
-      <a th:href="@{'/export/resume/' + ${r.id} + '/certifications'}">Certifications</a>
-      <a th:href="@{'/export/resume/' + ${r.id} + '/awards'}">Awards</a>
-      <a th:href="@{'/export/resume/' + ${r.id} + '/tech'}">Tech</a>
+      <a href="#">Education</a>
+      <a href="#">Jobs</a>
+      <a href="#">Skills</a>
+      <a href="#">Projects</a>
+      <a href="#">Certifications</a>
+      <a href="#">Awards</a>
+      <a href="#">Tech</a>
+    </td>
+  </tr>
+  <tr>
+    <td>002</td>
+    <td>Data Scientist Portfolio</td>
+    <td>Technical</td>
+    <td>2023-04-28</td>
+    <td>
+      <!-- Full resume export -->
+      <a href="#">PDF</a>
+      |
+      <!-- Per-section exports -->
+      <span>Sections:</span>
+      <a href="#">Education</a>
+      <a href="#">Jobs</a>
+      <a href="#">Skills</a>
+      <a href="#">Projects</a>
+      <a href="#">Certifications</a>
+      <a href="#">Awards</a>
+      <a href="#">Tech</a>
+    </td>
+  </tr>
+  <tr>
+    <td>003</td>
+    <td>Academic Research CV</td>
+    <td>Academic</td>
+    <td>2023-03-10</td>
+    <td>
+      <!-- Full resume export -->
+      <a href="#">PDF</a>
+      |
+      <!-- Per-section exports -->
+      <span>Sections:</span>
+      <a href="#">Education</a>
+      <a href="#">Jobs</a>
+      <a href="#">Skills</a>
+      <a href="#">Projects</a>
+      <a href="#">Certifications</a>
+      <a href="#">Awards</a>
+      <a href="#">Tech</a>
     </td>
   </tr>
 </table>
 
-<p class="login-link" style="margin-top:25px;"><a th:href="@{/resume/new}">+ New Resume</a></p>
-<p class="login-link"><a th:href="@{/}">Back</a></p>
+<p class="login-link" style="margin-top:25px;"><a href="#"><i class="fas fa-plus"></i> New Resume</a></p>
+<p class="login-link"><a href="#"><i class="fas fa-arrow-left"></i> Back</a></p>
 
 </div>
 </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add hover effects to table rows
+    const tableRows = document.querySelectorAll('table tr:not(:first-child)');
+    
+    tableRows.forEach(row => {
+      row.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-2px)';
+        this.style.boxShadow = '0 4px 8px rgba(59, 130, 246, 0.2)';
+      });
+      
+      row.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+        this.style.boxShadow = 'none';
+      });
+    });
+    
+    // Export button animation
+    const exportLinks = document.querySelectorAll('td a');
+    
+    exportLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        // In a real app, this would trigger the export
+        // For demo, we'll just show a quick animation
+        const originalText = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        
+        setTimeout(() => {
+          this.innerHTML = originalText;
+        }, 1000);
+        
+        e.preventDefault();
+      });
+    });
+  });
+</script>
 </body>
 </html>
