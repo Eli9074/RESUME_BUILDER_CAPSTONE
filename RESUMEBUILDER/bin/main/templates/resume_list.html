@@ -4,128 +4,161 @@
   <meta charset="UTF-8" />
   <title>My Resumes</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="../static/css/resume_list.css">
-     <link rel="stylesheet" th:href="@{~/css/resume_list.css}">
+  <link rel="stylesheet" th:href="@{~/css/resume_list.css}">
+   <link rel="stylesheet" href="../static/css/resume_list.css">
 </head>
 <body>
 <div class="container">
-<div class="header">
-  <div class="logo">
-    <div class="logo-icon"><i class="fas fa-atom"></i></div>
-    <div class="logo-text">QUANTUM RESUME LIST</div>
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-atom"></i></div>
+      <div class="logo-text">QUANTUM RESUME LIST</div>
+    </div>
+    <div class="tagline">Manage and Export Your Generated Resumes</div>
   </div>
-  <div class="tagline">Manage and Export Your Generated Resumes</div>
-</div>
 
-<div class="registration-container" style="flex-direction:column;">
-<div class="form-side" style="width:100%;">
-<h1 class="form-title" style="margin-bottom:20px;"><i class="fas fa-file-alt"></i> My Resumes</h1>
-<table style="width:100%; border-collapse:collapse;">
-  <tr>
-    <th>ID</th>
-    <th>Title</th>
-    <th>Type</th>
-    <th>Created</th>
-    <th>Export</th>
-  </tr>
-  <tr>
-    <td>001</td>
-    <td>Senior Software Engineer</td>
-    <td>Professional</td>
-    <td>2023-05-15</td>
-    <td>
-      <!-- Full resume export -->
-      <a href="#">PDF</a>
-      |
-      <!-- Per-section exports -->
-      <span>Sections:</span>
-      <a href="#">Education</a>
-      <a href="#">Jobs</a>
-      <a href="#">Skills</a>
-      <a href="#">Projects</a>
-      <a href="#">Certifications</a>
-      <a href="#">Awards</a>
-      <a href="#">Tech</a>
-    </td>
-  </tr>
-  <tr>
-    <td>002</td>
-    <td>Data Scientist Portfolio</td>
-    <td>Technical</td>
-    <td>2023-04-28</td>
-    <td>
-      <!-- Full resume export -->
-      <a href="#">PDF</a>
-      |
-      <!-- Per-section exports -->
-      <span>Sections:</span>
-      <a href="#">Education</a>
-      <a href="#">Jobs</a>
-      <a href="#">Skills</a>
-      <a href="#">Projects</a>
-      <a href="#">Certifications</a>
-      <a href="#">Awards</a>
-      <a href="#">Tech</a>
-    </td>
-  </tr>
-  <tr>
-    <td>003</td>
-    <td>Academic Research CV</td>
-    <td>Academic</td>
-    <td>2023-03-10</td>
-    <td>
-      <!-- Full resume export -->
-      <a href="#">PDF</a>
-      |
-      <!-- Per-section exports -->
-      <span>Sections:</span>
-      <a href="#">Education</a>
-      <a href="#">Jobs</a>
-      <a href="#">Skills</a>
-      <a href="#">Projects</a>
-      <a href="#">Certifications</a>
-      <a href="#">Awards</a>
-      <a href="#">Tech</a>
-    </td>
-  </tr>
-</table>
+  <div class="content">
+    <h1 class="page-title"><i class="fas fa-file-alt"></i> My Resumes</h1>
+    
+    <div class="resume-table-container">
+      <table class="resume-table">
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Type</th>
+          <th>Created</th>
+          <th>Export</th>
+        </tr>
+        <tr>
+          <td class="resume-id">001</td>
+          <td class="resume-title">Senior Software Engineer</td>
+          <td>
+            <span class="type-badge type-professional">
+              <i class="fas fa-briefcase"></i> Professional
+            </span>
+          </td>
+          <td class="resume-date">2023-05-15</td>
+          <td class="export-options">
+            <!-- Full resume export -->
+            <a href="#" class="export-btn pdf-btn">
+              <i class="fas fa-file-pdf"></i> PDF
+            </a>
+            <span class="separator">|</span>
+            <!-- Per-section exports -->
+            <span class="section-label">Sections:</span>
+            <div class="section-buttons">
+              <a href="#" class="section-btn"><i class="fas fa-graduation-cap"></i> Education</a>
+              <a href="#" class="section-btn"><i class="fas fa-briefcase"></i> Jobs</a>
+              <a href="#" class="section-btn"><i class="fas fa-code"></i> Skills</a>
+              <a href="#" class="section-btn"><i class="fas fa-project-diagram"></i> Projects</a>
+              <a href="#" class="section-btn"><i class="fas fa-certificate"></i> Certifications</a>
+              <a href="#" class="section-btn"><i class="fas fa-trophy"></i> Awards</a>
+              <a href="#" class="section-btn"><i class="fas fa-laptop-code"></i> Tech</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="resume-id">002</td>
+          <td class="resume-title">Data Scientist Portfolio</td>
+          <td>
+            <span class="type-badge type-technical">
+              <i class="fas fa-laptop-code"></i> Technical
+            </span>
+          </td>
+          <td class="resume-date">2023-04-28</td>
+          <td class="export-options">
+            <!-- Full resume export -->
+            <a href="#" class="export-btn pdf-btn">
+              <i class="fas fa-file-pdf"></i> PDF
+            </a>
+            <span class="separator">|</span>
+            <!-- Per-section exports -->
+            <span class="section-label">Sections:</span>
+            <div class="section-buttons">
+              <a href="#" class="section-btn"><i class="fas fa-graduation-cap"></i> Education</a>
+              <a href="#" class="section-btn"><i class="fas fa-briefcase"></i> Jobs</a>
+              <a href="#" class="section-btn"><i class="fas fa-code"></i> Skills</a>
+              <a href="#" class="section-btn"><i class="fas fa-project-diagram"></i> Projects</a>
+              <a href="#" class="section-btn"><i class="fas fa-certificate"></i> Certifications</a>
+              <a href="#" class="section-btn"><i class="fas fa-trophy"></i> Awards</a>
+              <a href="#" class="section-btn"><i class="fas fa-laptop-code"></i> Tech</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="resume-id">003</td>
+          <td class="resume-title">Academic Research CV</td>
+          <td>
+            <span class="type-badge type-academic">
+              <i class="fas fa-university"></i> Academic
+            </span>
+          </td>
+          <td class="resume-date">2023-03-10</td>
+          <td class="export-options">
+            <!-- Full resume export -->
+            <a href="#" class="export-btn pdf-btn">
+              <i class="fas fa-file-pdf"></i> PDF
+            </a>
+            <span class="separator">|</span>
+            <!-- Per-section exports -->
+            <span class="section-label">Sections:</span>
+            <div class="section-buttons">
+              <a href="#" class="section-btn"><i class="fas fa-graduation-cap"></i> Education</a>
+              <a href="#" class="section-btn"><i class="fas fa-briefcase"></i> Jobs</a>
+              <a href="#" class="section-btn"><i class="fas fa-code"></i> Skills</a>
+              <a href="#" class="section-btn"><i class="fas fa-project-diagram"></i> Projects</a>
+              <a href="#" class="section-btn"><i class="fas fa-certificate"></i> Certifications</a>
+              <a href="#" class="section-btn"><i class="fas fa-trophy"></i> Awards</a>
+              <a href="#" class="section-btn"><i class="fas fa-laptop-code"></i> Tech</a>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
 
-<p class="login-link" style="margin-top:25px;"><a href="#"><i class="fas fa-plus"></i> New Resume</a></p>
-<p class="login-link"><a href="#"><i class="fas fa-arrow-left"></i> Back</a></p>
-
-</div>
-</div>
+    <div class="action-links">
+      <a href="#" class="action-link new-resume">
+        <i class="fas fa-plus"></i> New Resume
+      </a>
+      <a href="#" class="action-link back-link">
+        <i class="fas fa-arrow-left"></i> Back
+      </a>
+    </div>
+  </div>
 </div>
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     // Add hover effects to table rows
-    const tableRows = document.querySelectorAll('table tr:not(:first-child)');
+    const tableRows = document.querySelectorAll('.resume-table tr:not(:first-child)');
     
     tableRows.forEach(row => {
       row.addEventListener('mouseenter', function() {
         this.style.transform = 'translateY(-2px)';
-        this.style.boxShadow = '0 4px 8px rgba(59, 130, 246, 0.2)';
+        this.style.boxShadow = '0 4px 12px rgba(59, 130, 246, 0.15)';
+        this.style.backgroundColor = 'rgba(59, 130, 246, 0.05)';
       });
       
       row.addEventListener('mouseleave', function() {
         this.style.transform = 'translateY(0)';
         this.style.boxShadow = 'none';
+        this.style.backgroundColor = '';
       });
     });
     
     // Export button animation
-    const exportLinks = document.querySelectorAll('td a');
+    const exportLinks = document.querySelectorAll('.export-btn, .section-btn');
     
     exportLinks.forEach(link => {
       link.addEventListener('click', function(e) {
-        // In a real app, this would trigger the export
-        // For demo, we'll just show a quick animation
+       
         const originalText = this.innerHTML;
         this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        this.style.pointerEvents = 'none';
         
         setTimeout(() => {
           this.innerHTML = originalText;
+          this.style.pointerEvents = 'auto';
         }, 1000);
         
         e.preventDefault();
