@@ -3,6 +3,9 @@ package com.cs466.RESUMEBUILDER.controller;
 import com.cs466.RESUMEBUILDER.db_tables.Resume;
 import com.cs466.RESUMEBUILDER.service.PdfService;
 import com.cs466.RESUMEBUILDER.service.ResumeService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -67,6 +70,34 @@ public class TemplateController {
         model.addAttribute("templateName", templateName);
 
         return templateName;
+    }
+
+    @GetMapping("/pdf/{resumeId}/{templateName}")
+    public ResponseEntity<byte[]> getResumePdf(
+            @PathVariable Long resumeId,
+            @PathVariable String templateName,
+            Principal principal) {
+
+        try {
+            // Fetch the Resume from the DB
+            Resume resume = resumeService.getResumeForUser(resumeId, principal.getName());
+            if (resume == null) {
+                return ResponseEntity.notFound().build();
+            }
+
+            // Generate PDF bytes
+            byte[] pdfBytes = pdfService.generatePdf(resume, templateName);
+
+            // Return PDF as response
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=resume.pdf")
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .body(pdfBytes);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().build();
+        }
     }
 
 

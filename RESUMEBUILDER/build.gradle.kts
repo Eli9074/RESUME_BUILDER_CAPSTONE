@@ -22,6 +22,5 @@ dependencies {
 	implementation("org.xhtmlrenderer:flying-saucer-pdf-openpdf:9.1.22")
 	runtimeOnly("com.h2database:h2")              // in-memory DB
 	runtimeOnly("com.mysql:mysql-connector-j:8.4.0")
-	runtimeOnly("org.springframework.boot:spring-boot-devtools")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
