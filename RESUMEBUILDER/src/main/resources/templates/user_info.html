@@ -12,6 +12,29 @@
 
     <form th:action="@{/user-info/save}" th:object="${userInfoDto}" method="post">
 
+      <!-- User Basic Info -->
+      <div class="form-section">
+        <h4>Basic Information</h4>
+
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" th:field="*{firstName}" maxlength="50" required />
+
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" th:field="*{lastName}" maxlength="50" required />
+
+        <label for="phoneNumber">Phone Number</label>
+        <input type="tel" id="phoneNumber" th:field="*{phoneNumber}" placeholder="e.g., 123-456-7890" />
+
+        <label for="pronouns">Pronouns</label>
+        <input type="text" id="pronouns" th:field="*{pronouns}" maxlength="20" placeholder="e.g., she/her, he/him, they/them" />
+
+        <label for="linkedin">LinkedIn</label>
+        <input type="url" id="linkedin" th:field="*{linkedin}" placeholder="https://www.linkedin.com/in/username" />
+
+        <label for="github">GitHub</label>
+        <input type="url" id="github" th:field="*{github}" placeholder="https://github.com/username" />
+      </div>
+
       <!-- Education -->
       <div class="form-section">
         <h4>Education</h4>

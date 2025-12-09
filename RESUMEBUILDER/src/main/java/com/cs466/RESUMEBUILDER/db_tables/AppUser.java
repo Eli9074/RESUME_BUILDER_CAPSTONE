@@ -348,4 +348,11 @@ public class AppUser {
     public void setDefaultProjects(Set<Project> defaultProjects) {
         this.defaultProjects = defaultProjects;
     }
+
+    public String getFullName() {
+        String f = firstName != null ? firstName : "";
+        String l = lastName != null ? lastName : "";
+        String fullName = (f + " " + l).trim();
+        return fullName.isEmpty() ? username : fullName; // fallback to username if both are empty
+    }
 }

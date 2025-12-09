@@ -53,6 +53,12 @@ public class ResumeService {
     this.jobRepository = jobRepository;
   }
 
+  @Transactional(readOnly = true)
+  public Resume getResumeForUser(Long resumeId, String username) {
+    return resumeRepository.findByIdAndUser_Username(resumeId, username)
+            .orElseThrow(() -> new RuntimeException("Resume not found or access denied."));
+  }
+
   @Transactional
   public void save(String username, ResumeDto dto) {
     AppUser user = appUserRepository.findUserByUsername(username)

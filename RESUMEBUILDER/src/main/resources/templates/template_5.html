@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${resume.user.firstName} + ' ' + ${resume.user.lastName} + ' - ' + ${resume.title}">Resume Template Green</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 12mm;
+            line-height: 1.35;
+            background-color: #edf7ed;
+            color: #1a1a1a;
+        }
+
+        .resume-container {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* ---------- LEFT COLUMN ---------- */
+        .left-column {
+            flex: 1;
+            background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ---------- RIGHT COLUMN ---------- */
+        .right-column {
+            flex: 2;
+            background-color: #ffffff;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ---------- HEADER ---------- */
+        .header {
+            border-bottom: 2px solid #16a34a;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .name {
+            font-size: 28pt;
+            margin: 0;
+            font-weight: 700;
+            color: #166534;
+        }
+
+        .title {
+            font-size: 12pt;
+            color: #16a34a;
+            margin-top: 4px;
+        }
+
+        .contact {
+            margin-top: 8px;
+            font-size: 11pt;
+        }
+
+        /* ---------- SECTIONS ---------- */
+        .section-title {
+            font-size: 14pt;
+            margin-top: 20px;
+            color: #166534;
+            border-left: 4px solid #16a34a;
+            padding-left: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            page-break-after: avoid;
+        }
+
+        .card {
+            padding: 12px 14px;
+            border-radius: 6px;
+            background-color: #fefefa;
+            border: 1px solid #d1fae5;
+            margin-bottom: 14px;
+            page-break-inside: avoid;
+        }
+
+        .sub-title {
+            font-weight: 700;
+            margin: 4px 0;
+            color: #166534;
+            font-size: 12pt;
+            page-break-inside: avoid;
+        }
+
+        .item-list {
+            margin-left: 16px;
+            margin-top: 4px;
+            font-size: 11pt;
+        }
+
+        .dates {
+            font-size: 10pt;
+            color: #4b5563;
+            margin-top: 4px;
+        }
+
+        .meta {
+            font-size: 10pt;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .description {
+            margin-top: 6px;
+            font-size: 11pt;
+        }
+
+        .link {
+            font-size: 10pt;
+            color: #16a34a;
+            text-decoration: none;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+<div class="resume-container">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-column">
+        <div class="header">
+            <h1 class="name">
+                <span th:text="${resume.user.firstName}"></span>
+                <span th:text="${resume.user.lastName}"></span>
+            </h1>
+            <div class="title" th:text="${resume.title}"></div>
+            <div class="contact">
+                <div>Email: <span th:text="${resume.user.email}"></span></div>
+                <div>Phone: <span th:text="${resume.user.phoneNumber}"></span></div>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <h2 class="section-title">Skills</h2>
+        <div class="card">
+            <h3 class="sub-title">Hard Skills</h3>
+            <ul class="item-list">
+                <li th:each="hs : ${resume.hardSkills}" th:text="${hs.description}"></li>
+            </ul>
+
+            <h3 class="sub-title">Soft Skills</h3>
+            <ul class="item-list">
+                <li th:each="ss : ${resume.softSkills}" th:text="${ss.description}"></li>
+            </ul>
+        </div>
+
+        <!-- Technical Proficiencies -->
+        <h2 class="section-title">Technical Proficiencies</h2>
+        <div class="card">
+            <ul class="item-list">
+                <li th:each="tp : ${resume.techProficiencies}">
+                    <strong th:text="${tp.language}"></strong>
+                    <span th:if="${tp.description}"> — <span th:text="${tp.description}"></span></span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Certifications -->
+        <h2 class="section-title">Certifications</h2>
+        <div th:each="cert : ${resume.certifications}" class="card">
+            <strong th:text="${cert.description}"></strong>
+            <div class="dates">
+                <span th:text="${cert.dateReceived}"></span>
+                <span th:if="${cert.dateExpired != null}"> - </span>
+                <span th:text="${cert.dateExpired}"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+        <!-- Awards -->
+        <h2 class="section-title">Awards</h2>
+        <div th:each="award : ${resume.awards}" class="card">
+            <strong th:text="${award.awardType}"></strong>
+            <div th:text="${award.awardDescription}"></div>
+            <div class="dates" th:text="${award.dateReceived}"></div>
+        </div>
+
+        <!-- Education -->
+        <h2 class="section-title">Education</h2>
+        <div th:each="edu : ${resume.educations}" class="card">
+            <strong th:text="${edu.schoolName}"></strong>
+            <div th:text="${edu.formOfEducation}"></div>
+            <div>
+                <span th:text="${edu.degree}"></span>
+                <span th:if="${edu.fieldOfStudy}"> — <span th:text="${edu.fieldOfStudy}"></span></span>
+            </div>
+            <div th:text="${edu.location}"></div>
+            <div class="dates">
+                <span th:text="${edu.startDate}"></span> -
+                <span th:text="${edu.endDate != null ? edu.endDate : 'Present'}"></span>
+            </div>
+        </div>
+
+        <!-- Work Experience -->
+        <h2 class="section-title">Work Experience</h2>
+        <div th:each="job : ${resume.jobs}" class="card">
+            <strong th:text="${job.jobTitle}"></strong>
+            <div>
+                <span th:text="${job.companyName}"></span>
+                <span th:if="${job.location}"> — <span th:text="${job.location}"></span></span>
+            </div>
+            <div class="meta">
+                <span th:text="'Industry: ' + ${job.industry}"></span><br/>
+                <span th:if="${job.remote != null}" th:text="${job.remote ? 'Remote' : 'On-site'}"></span>
+            </div>
+            <div class="dates">
+                <span th:text="${job.startDate}"></span> -
+                <span th:text="${job.endDate != null ? job.endDate : 'Present'}"></span>
+            </div>
+            <p class="description" th:text="${job.jobDescription}"></p>
+            <ul class="item-list">
+                <li th:each="resp : ${job.responsibilities}" th:text="${resp.description}"></li>
+            </ul>
+        </div>
+
+        <!-- Projects -->
+        <h2 class="section-title">Projects</h2>
+        <div th:each="proj : ${resume.projects}" class="card">
+            <strong th:text="${proj.projectName}"></strong>
+            <div th:text="${proj.description}"></div>
+            <div class="description">
+                <strong>Contribution:</strong>
+                <span th:text="${proj.contribution}"></span>
+            </div>
+            <div th:if="${proj.projectLink}">
+                <a class="link" th:href="${proj.projectLink}" th:text="${proj.projectLink}"></a>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

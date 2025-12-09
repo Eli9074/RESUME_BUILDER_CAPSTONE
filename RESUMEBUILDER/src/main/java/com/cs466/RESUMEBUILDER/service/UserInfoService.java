@@ -48,6 +48,13 @@ import java.util.stream.Collectors;
             AppUser user = appUserRepository.findUserByUsername(username)
                     .orElseThrow(() -> new RuntimeException("User not found"));
 
+            user.setFirstName(dto.getFirstName());
+            user.setLastName(dto.getLastName());
+            user.setPronouns(dto.getPronouns());
+            user.setLinkedInLink(dto.getLinkedin());
+            user.setGithubLink(dto.getGithub());
+            user.setPhoneNumber(dto.getPhoneNumber());
+
             // Use replaceIfExisting methods for each entity type
             dto.getEducations().forEach(eDto -> user.addDefaultEducation(replaceEducationIfExisting(eDto, user)));
             dto.getJobs().forEach(jDto -> user.addDefaultJob(replaceJobIfExisting(jDto, user)));
@@ -116,6 +123,13 @@ import java.util.stream.Collectors;
                     .orElseThrow(() -> new RuntimeException("User not found"));
 
             UserInfoDto dto = new UserInfoDto();
+
+            dto.setFirstName(user.getFirstName());
+            dto.setLastName(user.getLastName());
+            dto.setPronouns(user.getPronouns());
+            dto.setLinkedin(user.getLinkedInLink());
+            dto.setGithub(user.getGithubLink());
+            dto.setPhoneNumber(user.getPhoneNumber());
 
             // Grab all existing data for this user
             dto.setEducations(user.getDefaultEducations().stream().map(EducationMapper::toDto).collect(Collectors.toList()));

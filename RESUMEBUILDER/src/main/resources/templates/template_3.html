@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title th:text="${resume.user.firstName} + ' ' + ${resume.user.lastName} + ' - ' + ${resume.title}">Resume Template Modern</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #111;
+      background: #fff;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    table.layout-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 230px;
+      background: #111;
+      color: #C9A227;
+      padding: 25px 20px;
+      vertical-align: top;
+      page-break-inside: avoid;
+    }
+
+    /* MAIN CONTENT */
+    .main {
+      padding: 25px 30px;
+      vertical-align: top;
+    }
+
+    /* SIDEBAR STYLES */
+    .name {
+      font-size: 26px;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #C9A227;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-label {
+      font-size: 12px;
+      color: #C9A227;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #C9A227;
+      padding-bottom: 2px;
+    }
+
+    .sidebar-item {
+      color: #f1f1f1;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    /* SECTION WRAPPER (prevents page breaks inside all sections) */
+    .section-block {
+      page-break-inside: avoid;
+      break-inside: avoid;
+      margin-bottom: 28px;
+    }
+
+    .section-block * {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+      border-bottom: 2px solid #C9A227;
+      text-transform: uppercase;
+    }
+
+    /* SECTION CONTENT BLOCKS */
+    .section-item {
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      background: #F7F7F7;
+      border-left: 4px solid #C9A227;
+    }
+
+    .sub-title {
+      font-weight: bold;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      color: #111;
+    }
+
+    ul.item-list {
+      margin: 5px 0 5px 20px;
+    }
+
+    .dates {
+      font-size: 12px;
+      color: #444;
+      margin-top: 3px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    .description {
+      margin: 6px 0;
+    }
+
+    .link {
+      color: #C9A227;
+      font-weight: bold;
+      font-size: 12px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<table class="layout-table">
+  <tr>
+
+    <!-- SIDEBAR -->
+    <td class="sidebar">
+      <div class="name">
+        <span th:text="${resume.user.firstName}"></span><br />
+        <span th:text="${resume.user.lastName}"></span>
+      </div>
+
+      <div class="title" th:text="${resume.title}"></div>
+
+      <div class="sidebar-label">Contact</div>
+      <div class="sidebar-item">Email: <span th:text="${resume.user.email}"></span></div>
+      <div class="sidebar-item">Phone: <span th:text="${resume.user.phoneNumber}"></span></div>
+
+      <div class="sidebar-label">Technical</div>
+      <div th:each="tp : ${resume.techProficiencies}" class="sidebar-item">
+        <strong th:text="${tp.language}" style="color:#C9A227;"></strong>
+        <span th:if="${tp.description}" style="color:#f1f1f1;">
+          — <span th:text="${tp.description}"></span>
+        </span>
+      </div>
+    </td>
+
+    <!-- MAIN CONTENT -->
+    <td class="main">
+
+      <!-- SKILLS -->
+      <div class="section-block">
+        <h2 class="section-title">Skills</h2>
+        <div class="section-item">
+          <div class="sub-title">Hard Skills</div>
+          <ul class="item-list">
+            <li th:each="hs : ${resume.hardSkills}" th:text="${hs.description}"></li>
+          </ul>
+
+          <div class="sub-title">Soft Skills</div>
+          <ul class="item-list">
+            <li th:each="ss : ${resume.softSkills}" th:text="${ss.description}"></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section-block">
+        <h2 class="section-title">Certifications</h2>
+        <div th:each="cert : ${resume.certifications}" class="section-item">
+          <strong th:text="${cert.description}"></strong>
+          <div class="dates">
+            <span th:text="${cert.dateReceived}"></span>
+            <span th:if="${cert.dateExpired != null}"> - </span>
+            <span th:text="${cert.dateExpired}"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARDS -->
+      <div class="section-block">
+        <h2 class="section-title">Awards</h2>
+        <div th:each="award : ${resume.awards}" class="section-item">
+          <strong th:text="${award.awardType}"></strong>
+          <div th:text="${award.awardDescription}"></div>
+          <div class="dates" th:text="${award.dateReceived}"></div>
+        </div>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section-block">
+        <h2 class="section-title">Education</h2>
+        <div th:each="edu : ${resume.educations}" class="section-item">
+          <strong th:text="${edu.schoolName}"></strong>
+          <div th:text="${edu.formOfEducation}"></div>
+          <div>
+            <span th:text="${edu.degree}"></span>
+            <span th:if="${edu.fieldOfStudy}">
+              — <span th:text="${edu.fieldOfStudy}"></span>
+            </span>
+          </div>
+          <div th:text="${edu.location}"></div>
+          <div class="dates">
+            <span th:text="${edu.startDate}"></span> -
+            <span th:text="${edu.endDate != null ? edu.endDate : 'Present'}"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORK EXPERIENCE -->
+      <div class="section-block">
+        <h2 class="section-title">Work Experience</h2>
+        <div th:each="job : ${resume.jobs}" class="section-item">
+          <strong th:text="${job.jobTitle}"></strong>
+          <div>
+            <span th:text="${job.companyName}"></span>
+            <span th:if="${job.location}"> — <span th:text="${job.location}"></span></span>
+          </div>
+
+          <div class="meta">
+            <span th:text="'Industry: ' + ${job.industry}"></span><br />
+            <span th:if="${job.remote != null}" th:text="${job.remote ? 'Remote' : 'On-site'}"></span>
+          </div>
+
+          <div class="dates">
+            <span th:text="${job.startDate}"></span> -
+            <span th:text="${job.endDate != null ? job.endDate : 'Present'}"></span>
+          </div>
+
+          <p class="description" th:text="${job.jobDescription}"></p>
+
+          <ul class="item-list">
+            <li th:each="resp : ${job.responsibilities}" th:text="${resp.description}"></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section-block">
+        <h2 class="section-title">Projects</h2>
+        <div th:each="proj : ${resume.projects}" class="section-item">
+          <strong th:text="${proj.projectName}"></strong>
+          <div th:text="${proj.description}"></div>
+
+          <div class="description">
+            <strong>Contribution:</strong>
+            <span th:text="${proj.contribution}"></span>
+          </div>
+
+          <div th:if="${proj.projectLink}">
+            <a class="link" th:href="${proj.projectLink}" th:text="${proj.projectLink}"></a>
+          </div>
+        </div>
+      </div>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

@@ -35,6 +35,13 @@ public class UserInfoController {
             dto = new UserInfoDto();
         }
 
+        if (dto.getFirstName() == null) dto.setFirstName("");
+        if (dto.getLastName() == null) dto.setLastName("");
+        if (dto.getPronouns() == null) dto.setPronouns("");
+        if (dto.getLinkedin() == null) dto.setLinkedin("");
+        if (dto.getGithub() == null) dto.setGithub("");
+        if (dto.getPhoneNumber() == null) dto.setPhoneNumber("");
+
         // Ensure at least one blank entry in each list for Thymeleaf
         if (dto.getEducations().isEmpty()) dto.getEducations().add(new EducationDto());
         if (dto.getJobs().isEmpty()) {

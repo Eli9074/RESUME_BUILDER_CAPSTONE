@@ -25,6 +25,7 @@ public class SoftSkill {
         this.id = id;
     }
 
+
     public String getDescription() {
         return description;
     }

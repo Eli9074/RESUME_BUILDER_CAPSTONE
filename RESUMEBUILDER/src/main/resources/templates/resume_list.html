@@ -29,78 +29,22 @@
           <th>Created</th>
           <th>Export</th>
         </tr>
-        <tr>
-          <td class="resume-id">001</td>
-          <td class="resume-title">Senior Software Engineer</td>
+        <tr th:each="resume : ${resumes}" th:onclick="|window.location='@{/template/select/{id}(id=${resume.id})}'|">
+          <td class="resume-id" th:text="${resume.id}">ID</td>
+          <td class="resume-title" th:text="${resume.title}">Title</td>
           <td>
-            <span class="type-badge type-professional">
-              <i class="fas fa-briefcase"></i> Professional
-            </span>
+    <span class="type-badge" th:classappend="' type-' + ${resume.applicationType.toString().toLowerCase()}">
+      <i class="fas fa-briefcase"></i>
+      <span th:text="${resume.applicationType}">Type</span>
+  </span>
+
           </td>
-          <td class="resume-date">2023-05-15</td>
+          <td class="resume-date" th:text="${#temporals.format(resume.createdAt, 'yyyy-MM-dd')}">Created</td>
           <td class="export-options">
-            <!-- Full resume export -->
-            <a href="#" class="export-btn pdf-btn">
+            <a th:href="@{/resume/download/{id}(id=${resume.id})}" class="export-btn pdf-btn">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
             <span class="separator">|</span>
-            <!-- Per-section exports -->
-            <span class="section-label">Sections:</span>
-            <div class="section-buttons">
-              <a href="#" class="section-btn"><i class="fas fa-graduation-cap"></i> Education</a>
-              <a href="#" class="section-btn"><i class="fas fa-briefcase"></i> Jobs</a>
-              <a href="#" class="section-btn"><i class="fas fa-code"></i> Skills</a>
-              <a href="#" class="section-btn"><i class="fas fa-project-diagram"></i> Projects</a>
-              <a href="#" class="section-btn"><i class="fas fa-certificate"></i> Certifications</a>
-              <a href="#" class="section-btn"><i class="fas fa-trophy"></i> Awards</a>
-              <a href="#" class="section-btn"><i class="fas fa-laptop-code"></i> Tech</a>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <td class="resume-id">002</td>
-          <td class="resume-title">Data Scientist Portfolio</td>
-          <td>
-            <span class="type-badge type-technical">
-              <i class="fas fa-laptop-code"></i> Technical
-            </span>
-          </td>
-          <td class="resume-date">2023-04-28</td>
-          <td class="export-options">
-            <!-- Full resume export -->
-            <a href="#" class="export-btn pdf-btn">
-              <i class="fas fa-file-pdf"></i> PDF
-            </a>
-            <span class="separator">|</span>
-            <!-- Per-section exports -->
-            <span class="section-label">Sections:</span>
-            <div class="section-buttons">
-              <a href="#" class="section-btn"><i class="fas fa-graduation-cap"></i> Education</a>
-              <a href="#" class="section-btn"><i class="fas fa-briefcase"></i> Jobs</a>
-              <a href="#" class="section-btn"><i class="fas fa-code"></i> Skills</a>
-              <a href="#" class="section-btn"><i class="fas fa-project-diagram"></i> Projects</a>
-              <a href="#" class="section-btn"><i class="fas fa-certificate"></i> Certifications</a>
-              <a href="#" class="section-btn"><i class="fas fa-trophy"></i> Awards</a>
-              <a href="#" class="section-btn"><i class="fas fa-laptop-code"></i> Tech</a>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <td class="resume-id">003</td>
-          <td class="resume-title">Academic Research CV</td>
-          <td>
-            <span class="type-badge type-academic">
-              <i class="fas fa-university"></i> Academic
-            </span>
-          </td>
-          <td class="resume-date">2023-03-10</td>
-          <td class="export-options">
-            <!-- Full resume export -->
-            <a href="#" class="export-btn pdf-btn">
-              <i class="fas fa-file-pdf"></i> PDF
-            </a>
-            <span class="separator">|</span>
-            <!-- Per-section exports -->
             <span class="section-label">Sections:</span>
             <div class="section-buttons">
               <a href="#" class="section-btn"><i class="fas fa-graduation-cap"></i> Education</a>

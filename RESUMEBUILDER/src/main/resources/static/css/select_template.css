@@ -1,0 +1,173 @@
+:root {
+    --quantum-dark: #0f172a;
+    --quantum-darker: #0a0f1c;
+    --quantum-card: #1e293b;
+    --quantum-border: #334155;
+    --quantum-blue: #3b82f6;
+    --quantum-purple: #8b5cf6;
+    --quantum-teal: #06b6d4;
+    --quantum-text: #f1f5f9;
+    --quantum-text-light: #cbd5e1;
+    --quantum-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--quantum-dark);
+    color: var(--quantum-text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--quantum-darker), var(--quantum-card));
+    border-radius: var(--border-radius);
+    box-shadow: var(--quantum-shadow);
+    border: 1px solid var(--quantum-border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    font-size: 2.8rem;
+    color: var(--quantum-teal);
+    animation: quantum-spin 8s infinite linear;
+}
+
+@keyframes quantum-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.logo-text {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--quantum-teal), var(--quantum-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+    color: var(--quantum-text-light);
+    margin-top: 10px;
+}
+
+.content {
+    background-color: var(--quantum-card);
+    border-radius: var(--border-radius);
+    box-shadow: var(--quantum-shadow);
+    padding: 30px;
+    border: 1px solid var(--quantum-border);
+}
+
+.page-title {
+    font-size: 1.8rem;
+    color: var(--quantum-text);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--quantum-border);
+    padding-bottom: 15px;
+}
+
+.template-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Make each template card take 1/3 of the container width minus gaps */
+.template-card {
+    background-color: var(--quantum-card);
+    border: 1px solid var(--quantum-border);
+    border-radius: var(--border-radius);
+    width: calc(33.333% - 13.33px); /* subtract 1/3 of gap to fit 3 in a row */
+    text-align: center;
+    padding: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--quantum-shadow);
+}
+
+.template-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.template-card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.template-card p {
+    color: var(--quantum-text);
+    font-weight: 600;
+}
+
+.action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.back-link {
+    background-color: var(--quantum-card);
+    color: var(--quantum-text);
+    border: 1px solid var(--quantum-border);
+}
+
+.back-link:hover {
+    background-color: var(--quantum-dark);
+    transform: translateY(-2px);
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--quantum-text-light);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--quantum-border);
+    margin-top: 30px;
+}
+
+@media (max-width: 1024px) {
+    .template-card {
+        width: calc(50% - 10px); /* 2 per row on tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .template-card {
+        width: 100%; /* 1 per row on mobile */
+    }
+}

@@ -4,6 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UserInfoDto {
+
+    private String firstName;
+    private String lastName;
+    private String pronouns;
+    private String linkedin;
+    private String github;
+    private String phoneNumber;
+
+
     private List<EducationDto> educations = new ArrayList<>();
     private List<JobDto> jobs = new ArrayList<>();
     private List<AwardDto> awards = new ArrayList<>();
@@ -75,5 +84,53 @@ public class UserInfoDto {
 
     public void setTechProficiencies(List<TechProficiencyDto> techProficiencies) {
         this.techProficiencies = techProficiencies;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getPronouns() {
+        return pronouns;
+    }
+
+    public void setPronouns(String pronouns) {
+        this.pronouns = pronouns;
+    }
+
+    public String getLinkedin() {
+        return linkedin;
+    }
+
+    public void setLinkedin(String linkedin) {
+        this.linkedin = linkedin;
+    }
+
+    public String getGithub() {
+        return github;
+    }
+
+    public void setGithub(String github) {
+        this.github = github;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 }

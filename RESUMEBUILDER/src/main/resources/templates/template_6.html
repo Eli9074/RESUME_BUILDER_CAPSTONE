@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${resume.user.firstName} + ' ' + ${resume.user.lastName} + ' - ' + ${resume.title}">Resume Template Dark</title>
+
+  <style>
+    /* ---------- ROOT VARIABLES ---------- */
+    :root {
+      --bg-color: #1f1f1f;         /* page background */
+      --container-bg: #2a2a2a;    /* main resume container */
+      --card-bg: #333333;         /* section cards */
+      --primary-color: #e0e0e0;   /* main headings and highlights */
+      --secondary-color: #c0c0c0; /* sub-headings and accents */
+      --text-color: #e0e0e0;      /* default text */
+      --text-light: #a0a0a0;      /* meta text, dates */
+      --border-radius: 10px;
+      --shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    /* ---------- GLOBAL STYLES ---------- */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.5;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--text-light);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: var(--container-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- HEADER ---------- */
+    .header {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: #272727;
+      color: var(--text-color);
+      border-radius: var(--border-radius);
+      page-break-inside: avoid;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 5px;
+      color: var(--primary-color);
+    }
+
+    .header h2 {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text-light);
+    }
+
+    .contact-info {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .contact-info div {
+      margin-bottom: 4px;
+    }
+
+    /* ---------- SECTION STYLES ---------- */
+    .section {
+      margin-top: 30px;
+      page-break-inside: avoid;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--secondary-color);
+      padding-bottom: 6px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .section-card {
+      background-color: var(--card-bg);
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--secondary-color);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      page-break-inside: avoid;
+    }
+
+    .sub-title {
+      font-weight: bold;
+      margin: 5px 0;
+      color: var(--secondary-color);
+    }
+
+    .dates {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .description {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    ul.item-list {
+      margin: 5px 0 5px 20px;
+    }
+
+    /* ---------- LINKS ---------- */
+    .link {
+      font-weight: bold;
+      color: var(--primary-color);
+      font-size: 12px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .resume-container {
+        padding: 10px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;      /* Or Letter */
+        margin: 0;
+      }
+
+      body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        background: #1f1f1f;  /* Your dark theme */
+        -webkit-print-color-adjust: exact; /* ensures dark background prints */
+      }
+
+      .resume-container {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .section-card {
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+<div class="resume-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1><span th:text="${resume.user.firstName}"></span> <span th:text="${resume.user.lastName}"></span></h1>
+    <h2 th:text="${resume.title}"></h2>
+    <div class="contact-info">
+      <div>Email: <span th:text="${resume.user.email}"></span></div>
+      <div>Phone: <span th:text="${resume.user.phoneNumber}"></span></div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <h2 class="section-title">Skills</h2>
+    <div class="section-card">
+      <div class="sub-title">Hard Skills</div>
+      <ul class="item-list">
+        <li th:each="hs : ${resume.hardSkills}" th:text="${hs.description}"></li>
+      </ul>
+      <div class="sub-title">Soft Skills</div>
+      <ul class="item-list">
+        <li th:each="ss : ${resume.softSkills}" th:text="${ss.description}"></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TECH PROFICIENCIES -->
+  <div class="section">
+    <h2 class="section-title">Technical Proficiencies</h2>
+    <div th:each="tp : ${resume.techProficiencies}" class="section-card">
+      <strong th:text="${tp.language}"></strong>
+      <span th:if="${tp.description}"> — <span th:text="${tp.description}"></span></span>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section">
+    <h2 class="section-title">Certifications</h2>
+    <div th:each="cert : ${resume.certifications}" class="section-card">
+      <strong th:text="${cert.description}"></strong>
+      <div class="dates">
+        <span th:text="${cert.dateReceived}"></span>
+        <span th:if="${cert.dateExpired != null}"> - </span>
+        <span th:text="${cert.dateExpired}"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AWARDS -->
+  <div class="section">
+    <h2 class="section-title">Awards</h2>
+    <div th:each="award : ${resume.awards}" class="section-card">
+      <strong th:text="${award.awardType}"></strong>
+      <div th:text="${award.awardDescription}"></div>
+      <div class="dates" th:text="${award.dateReceived}"></div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <h2 class="section-title">Education</h2>
+    <div th:each="edu : ${resume.educations}" class="section-card">
+      <strong th:text="${edu.schoolName}"></strong>
+      <div th:text="${edu.formOfEducation}"></div>
+      <div>
+        <span th:text="${edu.degree}"></span>
+        <span th:if="${edu.fieldOfStudy}"> — <span th:text="${edu.fieldOfStudy}"></span></span>
+      </div>
+      <div th:text="${edu.location}"></div>
+      <div class="dates">
+        <span th:text="${edu.startDate}"></span> -
+        <span th:text="${edu.endDate != null ? edu.endDate : 'Present'}"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK EXPERIENCE -->
+  <div class="section">
+    <h2 class="section-title">Work Experience</h2>
+    <div th:each="job : ${resume.jobs}" class="section-card">
+      <strong th:text="${job.jobTitle}"></strong>
+      <div>
+        <span th:text="${job.companyName}"></span>
+        <span th:if="${job.location}"> — <span th:text="${job.location}"></span></span>
+      </div>
+      <div class="meta">
+        <span th:text="'Industry: ' + ${job.industry}"></span><br>
+        <span th:if="${job.remote != null}" th:text="${job.remote ? 'Remote' : 'On-site'}"></span>
+      </div>
+      <div class="dates">
+        <span th:text="${job.startDate}"></span> -
+        <span th:text="${job.endDate != null ? job.endDate : 'Present'}"></span>
+      </div>
+      <p class="description" th:text="${job.jobDescription}"></p>
+      <ul class="item-list">
+        <li th:each="resp : ${job.responsibilities}" th:text="${resp.description}"></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <h2 class="section-title">Projects</h2>
+    <div th:each="proj : ${resume.projects}" class="section-card">
+      <strong th:text="${proj.projectName}"></strong>
+      <div th:text="${proj.description}"></div>
+      <div class="description">
+        <strong>Contribution:</strong> <span th:text="${proj.contribution}"></span>
+      </div>
+      <div th:if="${proj.projectLink}">
+        <a class="link" th:href="${proj.projectLink}" th:text="${proj.projectLink}"></a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

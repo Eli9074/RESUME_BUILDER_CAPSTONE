@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>PDF Preview</title>
+    <link rel="stylesheet" th:href="@{/css/pdf-preview.css}">
+</head>
+<body>
+
+<h2>Resume Preview</h2>
+
+<iframe th:src="@{/template/pdf/{resumeId}/{templateName}(resumeId=${resumeId}, templateName=${templateName})}"></iframe>
+
+</body>
+</html>

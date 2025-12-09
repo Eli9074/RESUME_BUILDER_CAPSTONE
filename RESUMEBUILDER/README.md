@@ -75,6 +75,7 @@ In VS Code: install **Extension Pack for Java** + **Spring Boot Extension Pack**
 Run commands 
 - First Time: docker-compose up -d
 - Other times: docker-compose start and docker-compose stop
+- ***docker start mysql_db and docker stop mysql_db
 
 #### H2 Console
 You can explore the database in the browser:

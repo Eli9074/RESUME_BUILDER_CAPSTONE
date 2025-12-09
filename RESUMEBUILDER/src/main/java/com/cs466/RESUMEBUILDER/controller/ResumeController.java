@@ -50,7 +50,6 @@ public class ResumeController {
     resumeDto.getNewCertifications().add(new CertificationDto());
     resumeDto.getNewProjects().add(new ProjectDto());
 
-    // ✅ Load defaults from logged-in user if available
     if (principal != null) {
       appUserRepository.findUserByUsername(principal.getName())
               .ifPresent(user -> {

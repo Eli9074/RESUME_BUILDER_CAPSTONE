@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Options</title>
+  <link rel="stylesheet" th:href="@{/css/select_template.css}">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-atom"></i></div>
+      <span class="logo-text">Quantum Templates</span>
+    </div>
+    <div class="tagline">Choose your resume template</div>
+  </div>
+
+  <div class="content">
+    <div class="actions" style="margin-bottom: 20px;">
+      <a th:href="@{/resume/list}" class="action-link back-link">
+        <i class="fas fa-arrow-left"></i> Back to Resume List
+      </a>
+    </div>
+    <div class="page-title">
+      <i class="fas fa-th-large"></i> Templates
+    </div>
+
+    <div class="template-container">
+
+      <a class="template-card"
+         th:href="@{/template/generate/{resumeId}/{templateName}(resumeId=${resumeId}, templateName='template_1')}">
+        <img src="/template_1.png" alt="Template 1">
+        <p>Template 1</p>
+      </a>
+
+      <a class="template-card"
+         th:href="@{/template/generate/{resumeId}/{templateName}(resumeId=${resumeId}, templateName='template_2')}">
+        <img src="/template_2.png" alt="Template 2">
+        <p>Template 2</p>
+      </a>
+
+      <a class="template-card"
+         th:href="@{/template/generate/{resumeId}/{templateName}(resumeId=${resumeId}, templateName='template_3')}">
+        <img src="/template_3.png" alt="Template 3">
+        <p>Template 3</p>
+      </a>
+
+      <a class="template-card"
+         th:href="@{/template/generate/{resumeId}/{templateName}(resumeId=${resumeId}, templateName='template_4')}">
+        <img src="/template_4.png" alt="Template 4">
+        <p>Template 4</p>
+      </a>
+
+      <a class="template-card"
+         th:href="@{/template/generate/{resumeId}/{templateName}(resumeId=${resumeId}, templateName='template_5')}">
+        <img src="/template_5.png" alt="Template 5">
+        <p>Template 5</p>
+      </a>
+
+      <a class="template-card"
+         th:href="@{/template/generate/{resumeId}/{templateName}(resumeId=${resumeId}, templateName='template_6')}">
+        <img src="/template_6.png" alt="Template 6">
+        <p>Template 6</p>
+      </a>
+
+    </div>
+
+
+  </div>
+
+</div>
+
+<div class="footer">
+  &copy; 2025 Quantum Templates
+</div>
+
+</body>
+</html>

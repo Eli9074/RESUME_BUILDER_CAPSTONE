@@ -1,0 +1,60 @@
+:root {
+    --quantum-dark: #0f172a;
+    --quantum-darker: #0a0f1c;
+    --quantum-card: #1e293b;
+    --quantum-border: #334155;
+    --quantum-blue: #3b82f6;
+    --quantum-purple: #8b5cf6;
+    --quantum-teal: #06b6d4;
+    --quantum-text: #f1f5f9;
+    --quantum-text-light: #cbd5e1;
+    --quantum-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--quantum-dark);
+    color: var(--quantum-text);
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* Page Title */
+h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--quantum-text);
+    background: linear-gradient(to right, var(--quantum-teal), var(--quantum-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* The card that wraps the iframe */
+.preview-container {
+    background-color: var(--quantum-card);
+    border-radius: var(--border-radius);
+    box-shadow: var(--quantum-shadow);
+    border: 1px solid var(--quantum-border);
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* The iframe itself */
+iframe {
+    width: 100%;
+    height: 85vh;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--quantum-darker);
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+}
