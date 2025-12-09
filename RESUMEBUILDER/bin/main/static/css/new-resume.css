@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600&display=swap');
+
 :root {
     --quantum-primary: #0f0f23;
     --quantum-secondary: #1a1a2e;
@@ -26,27 +27,37 @@ body {
     padding: 20px;
     line-height: 1.6;
 }
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
 .quantum-header {
-      text-align: center;
-      margin-bottom: 40px;
-      padding: 20px;
-    }
-    .quantum-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.8em;
-      font-weight: 900;
-      background: linear-gradient(90deg, var(--quantum-accent), var(--quantum-purple));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 10px;
-      letter-spacing: 2px;
-    }
-    .quantum-subtitle {
-      color: var(--quantum-text-secondary);
-      font-size: 1.2em;
-      font-weight: 300;
-    }
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+}
+
+.quantum-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.8em;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--quantum-accent), var(--quantum-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.quantum-subtitle {
+    color: var(--quantum-text-secondary);
+    font-size: 1.2em;
+    font-weight: 300;
+}
+
 .section-header {
     display: flex;
     align-items: center;
@@ -72,22 +83,7 @@ body {
     color: var(--quantum-text);
     margin: 0;
 }
-    .resume-form {
-      max-width: 1000px;
-      margin: 0 auto;
-      background: var(--quantum-card-bg);
-      padding: 40px;
-      border-radius: 20px;
-      border: 1px solid var(--quantum-border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(10px);
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-      margin-bottom: 30px;
-    }
+
 h1 {
     text-align: center;
     color: var(--quantum-accent);
@@ -113,8 +109,8 @@ form {
     max-width: 900px;
     margin: 0 auto;
     background: var(--quantum-secondary);
-    padding: 25px 35px;
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 15px;
     border: 1px solid var(--quantum-border);
     box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
 }
@@ -124,12 +120,12 @@ form {
     padding: 25px;
     border-radius: 15px;
     margin-bottom: 25px;
-     border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
-    
 }
+
 .form-section::before {
     content: '';
     position: absolute;
@@ -207,29 +203,41 @@ select:focus {
     height: 18px;
 }
 
-button[type="submit"] {
+/* Save Resume Button - Fixed to be visible and properly styled */
+.save-resume-btn {
     background: linear-gradient(135deg, var(--quantum-accent), var(--quantum-purple));
-    color: var(--quantum-primary);
-    padding: 12px 30px;
-    border: none;
-    border-radius: 6px;
-    font-size: 18px;
-    font-weight: 600;
+    color: var(--quantum-primary) !important;
+    padding: 15px 40px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
     cursor: pointer;
-    margin: 20px 0;
-    width: 100%;
+    margin: 30px auto !important;
+    display: block;
+    width: auto !important;
+    min-width: 200px;
     transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none !important;
+    box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
 }
 
-button[type="submit"]:hover {
-    box-shadow: 0 0 15px var(--quantum-accent-glow);
+.save-resume-btn:hover {
+    box-shadow: 0 0 25px var(--quantum-accent-glow);
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #00e5ff, #8a2be2) !important;
+    color: white !important;
 }
-.back-link-container {
+
+/* Back button container */
+.back-button-container {
     text-align: center;
     margin-top: 20px;
     width: 100%;
 }
 
+/* Back link styling */
 .back-link {
     display: inline-flex;
     align-items: center;
@@ -237,30 +245,37 @@ button[type="submit"]:hover {
     color: var(--quantum-accent);
     text-decoration: none;
     font-weight: 500;
-    padding: 10px 20px;
+    padding: 12px 24px;
     border: 1px solid var(--quantum-border);
     border-radius: 8px;
     transition: all 0.3s ease;
-   
+    background: rgba(0, 229, 255, 0.1);
 }
 
 .back-link:hover {
-    background: rgba(0, 229, 255, 0.1);
+    background: rgba(0, 229, 255, 0.2);
     box-shadow: 0 0 15px var(--quantum-accent-glow);
-    
+    transform: translateY(-2px);
 }
 
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--quantum-border);
+}
 
 .add-section-btn {
     background: linear-gradient(135deg, var(--quantum-accent), var(--quantum-purple));
-    color: var(--quantum-accent);
-    padding: 10px 20px;
-    border: 1px solid var(--quantum-border);
+    color: var(--quantum-primary);
+    padding: 12px 24px;
+    border: none;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    margin: 0px 0 24px 0;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -271,6 +286,7 @@ button[type="submit"]:hover {
     background: rgba(0, 229, 255, 0.2);
     box-shadow: 0 0 12px var(--quantum-accent-glow);
 }
+
 select.form-input {
     appearance: none;
     background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300e5ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
@@ -278,6 +294,7 @@ select.form-input {
     background-position: right 12px center;
     background-size: 16px;
 }
+
 #particles-js {
     position: fixed;
     width: 100%;
@@ -311,5 +328,20 @@ select.form-input {
 
     h1 {
         font-size: 2em;
+    }
+    
+    .save-resume-btn {
+        width: 100% !important;
+        padding: 15px 20px !important;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .back-link {
+        width: 100%;
+        justify-content: center;
     }
 }

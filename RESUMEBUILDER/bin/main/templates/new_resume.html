@@ -146,12 +146,13 @@
     <input type="text" th:field="*{newTechProficiencies[0].description}" maxlength="150" />
   </div>
 
-  <div style="text-align: center;">
-    <button type="submit" class="back-link" style="border: none; background: none; cursor: pointer; padding: 0; font: inherit;">Save Resume</button>
-  </div>
-</form>
+ <div style="text-align: center; margin-top: 30px;">
+    <button type="submit" class="save-resume-btn">Save Resume</button>
+</div>
 
-<p><a th:href="@{/home}" class="back-link">Back</a></p>
+<p class="back-button-container">
+    <a th:href="@{./home}" class="back-link">Back</a>
+</p>
 </div>
 </body>
 </html>
